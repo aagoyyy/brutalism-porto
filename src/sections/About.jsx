@@ -9,14 +9,7 @@ function About() {
         {about.photo ? (
           <img src={about.photo} alt="Portrait of AGOYY" loading="lazy" />
         ) : (
-          <img
-            className="is-sample"
-            src="/samples/sample-portrait.webp"
-            alt="Illustrated character wearing headphones and round glasses"
-            width="960"
-            height="1200"
-            loading="lazy"
-          />
+          <p>Your photo here</p>
         )}
       </div>
 

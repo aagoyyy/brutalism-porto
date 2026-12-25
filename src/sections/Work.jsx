@@ -1,8 +1,6 @@
 import { projects } from "../data/projects";
 
-const SAMPLES = 4;
-
-function ProjectCard({ project, index }) {
+function ProjectCard({ project }) {
   const { title, role, year, url, image } = project;
   const Tag = url ? "a" : "div";
   const linkProps = url
@@ -11,16 +9,12 @@ function ProjectCard({ project, index }) {
   const details = [role, year].filter(Boolean).join(", ");
 
   return (
-    <Tag className="work-card" {...linkProps}>
-      <div className="work-media">
-        <img
-          src={image || `/samples/sample-${(index % SAMPLES) + 1}.webp`}
-          alt=""
-          width="1280"
-          height="800"
-          loading="lazy"
-        />
-      </div>
+    <Tag className={`work-card${image ? "" : " no-image"}`} {...linkProps}>
+      {image && (
+        <div className="work-media">
+          <img src={image} alt="" width="1280" height="800" loading="lazy" />
+        </div>
+      )}
 
       <div className="work-info">
         <div>
@@ -41,9 +35,9 @@ function Work() {
       </h2>
 
       <ul className="work-grid">
-        {projects.map((project, index) => (
+        {projects.map((project) => (
           <li key={project.title}>
-            <ProjectCard project={project} index={index} />
+            <ProjectCard project={project} />
           </li>
         ))}
       </ul>

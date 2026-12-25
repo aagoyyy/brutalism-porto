@@ -31,15 +31,6 @@ function Contact() {
         </ul>
       </div>
 
-      <img
-        className="contact-camera"
-        src="/camera/camera-27.webp"
-        alt=""
-        width="1000"
-        height="1000"
-        loading="lazy"
-      />
-
       <footer>
         <span>© AGOYY 2026</span>
         <a href="#home">Back to top</a>

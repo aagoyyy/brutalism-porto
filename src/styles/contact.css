@@ -1,25 +1,19 @@
 .contact {
-  position: relative;
   display: flex;
   flex-direction: column;
   justify-content: space-between;
   gap: 64px;
   min-height: 100svh;
   padding: clamp(64px, 8vw, 120px) var(--gutter) 28px;
-  overflow: hidden;
   background: var(--red);
 }
 
-.contact-main,
-.contact footer {
-  position: relative;
-  z-index: 1;
-}
-
 .contact h2 {
-  font-size: clamp(56px, 13vw, 220px);
+  font-size: 15.6vw;
   line-height: 0.9;
-  letter-spacing: -0.06em;
+  white-space: nowrap;
+  margin-left: -0.05em;
+  letter-spacing: -0.05em;
 }
 
 .contact-email {
@@ -57,15 +51,6 @@ a.contact-email {
   color: var(--white);
 }
 
-.contact-camera {
-  position: absolute;
-  right: -6vw;
-  bottom: -14svh;
-  width: min(56vw, 88svh);
-  height: auto;
-  max-width: none;
-}
-
 .contact footer {
   display: flex;
   gap: 32px;
@@ -80,17 +65,6 @@ a.contact-email {
 }
 
 @media (max-width: 800px) {
-  .contact {
-    gap: 0;
-  }
-
-  .contact-camera {
-    position: static;
-    align-self: center;
-    width: min(100vw, 48svh);
-    margin-bottom: 8px;
-  }
-
   .contact footer {
     justify-content: space-between;
     font-size: 16px;

@@ -1,56 +1,57 @@
 .hero {
-  position: relative;
   display: flex;
   flex-direction: column;
   justify-content: space-between;
+  gap: 32px;
   min-height: 100svh;
-  padding: 100px var(--gutter) 40px;
+  padding: 88px var(--gutter) 40px;
   overflow: hidden;
   background: var(--red);
 }
 
-.hero-line-mask {
-  display: block;
-  overflow: hidden;
-}
-
-.hero-line {
-  display: block;
-  font-size: min(11.8vw, 24svh);
-  line-height: 0.88;
-  letter-spacing: -0.06em;
+/* Sizes are tuned so each line fills the width of the screen */
+.hero-headline {
+  letter-spacing: -0.05em;
   white-space: nowrap;
 }
 
-/* Sits over the headline and runs off the edge */
-.hero-camera {
-  position: absolute;
-  right: -4vw;
-  bottom: -6svh;
-  width: min(58vw, 98svh);
-  aspect-ratio: 1;
-  pointer-events: none;
+.hero-line {
+  display: flex;
+  gap: 0.24em;
+  font-size: min(14.2vw, 25svh);
+  line-height: 0.92;
 }
 
-.hero-camera img,
-.hero-camera canvas {
-  position: absolute;
-  inset: 0;
-  width: 100%;
-  height: 100%;
+.hero-line + .hero-line {
+  margin-top: -0.06em;
+  font-size: min(31vw, 54svh);
+  line-height: 0.8;
+}
+
+.hero-line,
+.hero-word {
+  transform-origin: left;
+}
+
+.hero-word {
+  display: flex;
+}
+
+.hero-word i {
+  font-style: normal;
+  font-stretch: 95%;
+  white-space: pre;
 }
 
 .hero-foot {
-  position: relative;
   display: flex;
-  flex-wrap: wrap;
   align-items: center;
+  justify-content: space-between;
   gap: 24px 40px;
-  margin-top: 32px;
 }
 
 .hero-foot p {
-  max-width: 24em;
+  max-width: 26em;
   font-size: clamp(18px, 1.5vw, 22px);
   font-weight: 600;
   line-height: 1.4;
@@ -58,30 +59,29 @@
 
 @media (max-width: 800px) {
   .hero {
-    justify-content: flex-start;
     padding-top: 84px;
-    padding-bottom: 28px;
+    padding-bottom: 24px;
   }
 
-  .hero-line {
-    font-size: min(21vw, 15svh);
+  .hero-line,
+  .hero-line + .hero-line {
+    flex-direction: column;
+    gap: 0;
+    margin-top: 0;
+    font-size: min(37vw, 23svh);
+    line-height: 0.86;
   }
 
-  .hero-camera {
-    position: relative;
-    right: auto;
-    bottom: auto;
-    align-self: center;
-    width: min(112vw, 45svh);
-    margin: -5vw -10vw -2vw;
+  .hero-word i {
+    font-stretch: 70%;
   }
 
   .hero-foot {
-    margin-top: auto;
+    flex-direction: column;
+    align-items: stretch;
   }
 
   .hero-foot .button {
-    width: 100%;
     text-align: center;
   }
 }

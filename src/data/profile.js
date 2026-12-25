@@ -2,7 +2,7 @@
 
 export const about = {
   // Your photo, portrait 4:5 works best, e.g. "/photo.jpg" (put the file in public).
-  // Leave empty and a sample character shows instead.
+  // Leave empty and "Your photo here" shows instead.
   photo: "",
   statement: "I turn raw footage into videos people want to keep watching.",
   bio: "I’m AGOYY, a video editor and creative based in Indonesia. I care about rhythm, clarity, and making every frame count.",
