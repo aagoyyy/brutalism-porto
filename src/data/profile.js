@@ -1,5 +1,9 @@
-// Content for the About and Contact sections.
+// Content for the hero showreel, About and Contact sections.
 // PLACEHOLDER values are written as "YOUR ...": replace them before publishing.
+
+// Hero showreel: a short, compressed .mp4, e.g. "/showreel.mp4" (put the file in public).
+// It plays muted and looped. Leave empty and the built-in animated reel plays instead.
+export const showreel = "";
 
 export const about = {
   // Your photo, portrait 4:5 works best, e.g. "/photo.jpg" (put the file in public).

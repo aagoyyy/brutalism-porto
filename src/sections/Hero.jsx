@@ -1,5 +1,6 @@
 import { motion } from "framer-motion";
-import { ArrowDownRight, ArrowUpRight } from "lucide-react";
+import { ArrowUpRight } from "lucide-react";
+import Reel from "../components/Reel";
 
 const easing = [0.22, 1, 0.36, 1];
 
@@ -32,6 +33,8 @@ function Hero() {
           ))}
         </h1>
 
+        <Reel />
+
         <motion.div
           className="hero-description"
           initial={{ opacity: 0, y: 25 }}
@@ -39,34 +42,17 @@ function Hero() {
           transition={{ duration: 0.8, delay: 0.75, ease: easing }}
         >
           <p>
-            I’m a video editor focused on creating
-            <br className="desktop-break" />
-            visuals that capture attention and make
-            <br className="desktop-break" />
-            every frame count.
+            I’m a video editor focused on creating visuals that
+            <br className="desktop-break" /> capture attention and make every
+            frame count.
           </p>
 
           <a href="#work" className="hero-explore">
             <span>EXPLORE MY WORK</span>
-            <ArrowUpRight size={18} />
+            <ArrowUpRight size={20} aria-hidden="true" />
           </a>
         </motion.div>
       </div>
-
-      <motion.div
-        className="hero-bottom"
-        initial={{ opacity: 0 }}
-        animate={{ opacity: 1 }}
-        transition={{ delay: 1.2, duration: 0.8 }}
-      >
-        <span>VIDEO EDITOR / CREATIVE</span>
-
-        <a href="#work" aria-label="Scroll to selected works">
-          <ArrowDownRight size={22} />
-        </a>
-
-        <span>BASED IN INDONESIA</span>
-      </motion.div>
     </section>
   );
 }
