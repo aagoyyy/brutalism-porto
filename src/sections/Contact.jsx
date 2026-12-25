@@ -26,7 +26,7 @@ function Contact() {
             target="_blank"
             rel="noopener noreferrer"
           >
-            WhatsApp {contact.phone}
+            WhatsApp
           </a>
           <a
             className="button is-outline"
@@ -34,7 +34,7 @@ function Contact() {
             target="_blank"
             rel="noopener noreferrer"
           >
-            Instagram @{contact.instagram}
+            Instagram
           </a>
           <a
             className="button is-outline"
