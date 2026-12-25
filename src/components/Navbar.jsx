@@ -1,3 +1,5 @@
+const links = ["Work", "About", "Contact"];
+
 function Navbar() {
   return (
     <header className="navbar">
@@ -6,9 +8,13 @@ function Navbar() {
       </a>
 
       <nav className="navbar-links">
-        <a href="#work">Work</a>
-        <a href="#about">About</a>
-        <a href="#contact">Contact</a>
+        {links.map((label) => (
+          <a key={label} href={`#${label.toLowerCase()}`}>
+            <span className="roll" data-text={label}>
+              {label}
+            </span>
+          </a>
+        ))}
       </nav>
     </header>
   );

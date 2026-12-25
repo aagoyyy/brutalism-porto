@@ -2,6 +2,7 @@
 @import "./reset.css";
 @import "./navbar.css";
 @import "./hero.css";
+@import "./effects.css";
 @import "./work.css";
 @import "./about.css";
 @import "./contact.css";
@@ -38,16 +39,16 @@ h3,
   flex-shrink: 0;
   padding: 20px 32px;
   color: var(--white);
-  background: var(--black);
+  background: linear-gradient(var(--white) 50%, var(--black) 50%) 0 100% / 100% 200%;
   font-weight: 700;
   transition:
-    color 0.2s ease,
-    background 0.2s ease;
+    color 0.35s cubic-bezier(0.76, 0, 0.24, 1),
+    background-position 0.35s cubic-bezier(0.76, 0, 0.24, 1);
 }
 
 .button:hover {
   color: var(--black);
-  background: var(--white);
+  background-position: 0 0;
 }
 
 a:focus-visible,

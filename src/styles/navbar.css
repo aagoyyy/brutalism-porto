@@ -28,12 +28,6 @@
 
 .navbar-links a {
   padding: 10px 8px;
-  text-underline-offset: 6px;
-  text-decoration-thickness: 3px;
-}
-
-.navbar-links a:hover {
-  text-decoration-line: underline;
 }
 
 @media (max-width: 600px) {

@@ -5,8 +5,8 @@
 // year   : e.g. "2026". Hidden when empty.
 // url    : link to the video (YouTube, Vimeo, Instagram, ...).
 //          Leave empty and the card shows "Coming soon" and is not clickable.
-// image  : 16:10 thumbnail, e.g. "/work/project-01.jpg" (put the file in public/work).
-//          Leave empty and the title fills the card instead.
+// image  : wide image, at least 1920 px,, e.g. "/work/project-01.jpg" (put the file in public/work).
+//          Leave empty and a flat colour shows instead.
 export const projects = [
   { title: "Project title one", role: "", year: "", url: "", image: "" },
   { title: "Project title two", role: "", year: "", url: "", image: "" },

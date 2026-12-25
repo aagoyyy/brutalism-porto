@@ -57,11 +57,8 @@ function Hero() {
   };
 
   return (
-    <section
-      className={`hero${opening ? " is-opening" : ""}`}
-      id="home"
-      ref={section}
-    >
+    <div className="hero-wrap" id="home" ref={section}>
+    <section className={`hero${opening ? " is-opening" : ""}`}>
       {/* The button below does the same for keyboard and screen readers */}
       <div
         className={hasReel ? "hero-stage" : undefined}
@@ -70,6 +67,7 @@ function Hero() {
         <MovingHeadline opening={opening} onOpened={onOpened} filled={ready} />
       </div>
 
+      {!hasLoop && <div className="hero-video hero-ink" aria-hidden="true" />}
       {hasLoop && <video
         className="hero-video"
         ref={loop}
@@ -128,6 +126,7 @@ function Hero() {
         </button>
       </dialog>}
     </section>
+    </div>
   );
 }
 

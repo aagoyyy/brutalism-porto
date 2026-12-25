@@ -13,12 +13,13 @@ const OPEN_SECONDS = 0.75;
 
 const easeIn = (t) => t * t * t;
 
-// Letters widen near the pointer (or with scroll, on touch) while the rest of
+// Letters widen near the pointer (or finger) while the rest of
 // the line narrows, so the headline moves but always fills the screen.
 //
 // The same letters are copied into an SVG clip path (#headline-clip) that the
 // hero video is cut out with. When `opening` is true, the clip zooms into the
 // full stop until the video fills the screen, then `onOpened` is called.
+// Scrolling through .hero-wrap drives the same zoom.
 function MovingHeadline({ opening, onOpened, filled }) {
   const reducedMotion = useReducedMotion();
   const heading = useRef(null);
@@ -30,20 +31,13 @@ function MovingHeadline({ opening, onOpened, filled }) {
 
   useEffect(() => {
     const onPointer = (event) => {
-      if (event.pointerType === "mouse") {
-        target.current = event.clientX / window.innerWidth;
-      }
-    };
-    const onScroll = () => {
-      if (window.matchMedia("(hover: hover)").matches) return;
-      target.current =
-        0.72 - Math.min(1, window.scrollY / window.innerHeight) * 1.1;
+      target.current = event.clientX / window.innerWidth;
     };
     window.addEventListener("pointermove", onPointer, { passive: true });
-    window.addEventListener("scroll", onScroll, { passive: true });
+    window.addEventListener("pointerdown", onPointer, { passive: true });
     return () => {
       window.removeEventListener("pointermove", onPointer);
-      window.removeEventListener("scroll", onScroll);
+      window.removeEventListener("pointerdown", onPointer);
     };
   }, []);
 
@@ -62,10 +56,21 @@ function MovingHeadline({ opening, onOpened, filled }) {
       zoom.current = reducedMotion ? 1 : Math.min(1, zoom.current + step);
     }
 
+    const section = heading.current.closest(".hero");
+    const wrap = section.parentElement.getBoundingClientRect();
+    if (wrap.bottom < 0) return;
+    const travel = wrap.height - section.offsetHeight;
+    const scrolled =
+      reducedMotion || travel <= 0
+        ? 0
+        : Math.max(0, Math.min(1, -wrap.top / travel));
+
     const narrow = window.innerWidth <= 800;
     const key = [
       position.current.toFixed(3),
       zoom.current,
+      scrolled,
+      wrap.top + scrolled * travel,
       window.innerWidth,
       window.innerHeight,
       document.fonts.status,
@@ -75,7 +80,7 @@ function MovingHeadline({ opening, onOpened, filled }) {
 
     const rest = narrow ? 70 : 95;
     const reach = narrow ? 40 : 62;
-    const hero = heading.current.closest(".hero").getBoundingClientRect();
+    const hero = section.getBoundingClientRect();
     const glyphs = [];
 
     for (const row of heading.current.querySelectorAll(
@@ -131,12 +136,13 @@ function MovingHeadline({ opening, onOpened, filled }) {
     const stop = glyphs.at(-1);
     const anchorX = stop.x + (stop.width + TRACKING * stop.size * stop.fit) / 2;
     const anchorY = stop.y - 0.1 * stop.size;
-    const eased = easeIn(zoom.current);
+    const eased = Math.max(easeIn(zoom.current), Math.min(1, scrolled * 1.1) ** 1.4);
+    section.toggleAttribute("data-zooming", eased > 0);
     const full =
-      Math.max(window.innerWidth, window.innerHeight) / (0.13 * stop.size);
+      Math.max(window.innerWidth, window.innerHeight) / (0.09 * stop.size);
     const scale = full ** eased;
     const toX = anchorX + (window.innerWidth / 2 - hero.left - anchorX) * eased;
-    const toY = anchorY + (window.innerHeight / 2 - hero.top - anchorY) * eased;
+    const toY = anchorY + (window.innerHeight / 2 - anchorY) * eased;
 
     glyphs.forEach((glyph, i) => {
       const node = clip.current.children[i];
@@ -149,6 +155,16 @@ function MovingHeadline({ opening, onOpened, filled }) {
         `matrix(${glyph.fit * scale} 0 0 ${scale} ${x} ${y})`
       );
     });
+
+    // Browsers stop drawing type past a certain size, so a plain square inside
+    // the full stop takes over and is what finally covers the screen.
+    const square = clip.current.lastElementChild;
+    const halfWidth = eased ? 0.085 * stop.size * stop.fit * scale : 0;
+    const halfHeight = eased ? 0.09 * stop.size * scale : 0;
+    square.setAttribute("x", toX - halfWidth);
+    square.setAttribute("y", toY - halfHeight);
+    square.setAttribute("width", halfWidth * 2);
+    square.setAttribute("height", halfHeight * 2);
 
     if (zoom.current === 1 && before < 1) onOpened();
   });
@@ -178,6 +194,7 @@ function MovingHeadline({ opening, onOpened, filled }) {
           {letters.map((letter, i) => (
             <text key={i}>{letter}</text>
           ))}
+          <rect />
         </clipPath>
       </svg>
     </>
