@@ -48,7 +48,7 @@
 .work-card h3 {
   position: relative;
   font-size: min(
-    calc(100vw / (var(--longest) * 0.78)),
+    calc((100vw - 2 * var(--gutter)) / (var(--longest) * 0.74)),
     calc(74svh / (var(--lines) * 0.88))
   );
   line-height: 0.88;

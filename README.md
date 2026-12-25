@@ -26,5 +26,5 @@ npm run dev
 
 ## Before publishing
 
-- Replace the placeholder projects in `src/data/projects.js`, and add your photo, email, and social links in `src/data/profile.js`.
+- Add a link and image to each card in `src/data/projects.js`, and add your photo, email, and social links in `src/data/profile.js`.
 - Set `og:image` in `index.html` to a full URL with the site's domain.

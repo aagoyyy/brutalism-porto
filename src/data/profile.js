@@ -23,7 +23,10 @@ export const about = {
     { label: "Role", value: "Video editor, creative" },
     { label: "Based in", value: "Indonesia" },
     { label: "Tools", value: "" },
-    { label: "Services", value: "" },
+    {
+      label: "Services",
+      value: "Talking head, motion graphics, organic social content, longform",
+    },
   ],
 };
 
