@@ -3,6 +3,9 @@ import { useReducedMotion } from "framer-motion";
 import MovingHeadline from "../components/MovingHeadline";
 import { showreel } from "../data/profile";
 
+const hasLoop = showreel.loop.length > 0;
+const hasReel = hasLoop && showreel.full.length > 0;
+
 const Sources = ({ files }) =>
   files.map((file) => (
     <source key={file} src={file} type={`video/${file.split(".").pop()}`} />
@@ -21,6 +24,7 @@ function Hero() {
   // Play the loop only while the hero is on screen.
   useEffect(() => {
     const video = loop.current;
+    if (!video) return;
     if (!moving) {
       video.pause();
       return;
@@ -59,14 +63,17 @@ function Hero() {
       ref={section}
     >
       {/* The button below does the same for keyboard and screen readers */}
-      <div className="hero-stage" onClick={open}>
+      <div
+        className={hasReel ? "hero-stage" : undefined}
+        onClick={hasReel ? open : undefined}
+      >
         <MovingHeadline opening={opening} onOpened={onOpened} filled={ready} />
       </div>
 
-      <video
+      {hasLoop && <video
         className="hero-video"
         ref={loop}
-        poster={showreel.poster}
+        poster={showreel.poster || undefined}
         muted
         loop
         playsInline
@@ -75,7 +82,7 @@ function Hero() {
         onLoadedData={() => setReady(true)}
       >
         <Sources files={showreel.loop} />
-      </video>
+      </video>}
 
       <div className="hero-foot">
         <p>
@@ -83,23 +90,27 @@ function Hero() {
           and make every frame count.
         </p>
         <div className="hero-actions">
-          <button
-            type="button"
-            className="hero-text-button"
-            onClick={() => setMoving(!moving)}
-          >
-            {moving ? "Pause video" : "Play video"}
-          </button>
-          <a href="#work" className="hero-text-button">
+          {hasLoop && (
+            <button
+              type="button"
+              className="hero-text-button"
+              onClick={() => setMoving(!moving)}
+            >
+              {moving ? "Pause video" : "Play video"}
+            </button>
+          )}
+          <a href="#work" className={hasReel ? "hero-text-button" : "button"}>
             See my work
           </a>
-          <button type="button" className="button" onClick={open}>
-            Watch the showreel
-          </button>
+          {hasReel && (
+            <button type="button" className="button" onClick={open}>
+              Watch the showreel
+            </button>
+          )}
         </div>
       </div>
 
-      <dialog
+      {hasReel && <dialog
         className="reel"
         ref={dialog}
         aria-label="Showreel"
@@ -115,7 +126,7 @@ function Hero() {
         >
           Close
         </button>
-      </dialog>
+      </dialog>}
     </section>
   );
 }

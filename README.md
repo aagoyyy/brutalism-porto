@@ -27,5 +27,4 @@ npm run dev
 ## Before publishing
 
 - Replace the placeholder projects in `src/data/projects.js`, and add your photo, email, and social links in `src/data/profile.js`.
-- Replace the test footage in `public/reel/` with your own.
 - Set `og:image` in `index.html` to a full URL with the site's domain.

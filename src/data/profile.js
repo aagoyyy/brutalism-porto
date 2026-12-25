@@ -1,14 +1,15 @@
 // Content for the hero showreel, About and Contact sections.
 
-// TEST FOOTAGE: replace the files in public/reel with your own.
+// Your own footage. While these are empty the headline is plain black
+// and the showreel button is hidden.
 export const showreel = {
-  // Plays silently inside the headline letters. Keep it short and under 2 MB.
-  // List .webm first (smaller) and .mp4 second (plays everywhere).
-  loop: ["/reel/test.webm", "/reel/test.mp4"],
-  // The full reel with sound, opened from the headline.
-  full: ["/reel/test.webm", "/reel/test.mp4"],
-  // A bright still from the loop, shown until it loads.
-  poster: "/reel/test.jpg",
+  // Plays silently inside the headline letters. Keep it short and under 2 MB,
+  // e.g. ["/reel/loop.webm", "/reel/loop.mp4"] (put the files in public/reel).
+  loop: [],
+  // The full reel with sound, opened from the headline. Needs a loop too.
+  full: [],
+  // A still from the loop, shown until it loads, e.g. "/reel/loop.jpg".
+  poster: "",
 };
 
 export const about = {
