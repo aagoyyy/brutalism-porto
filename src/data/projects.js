@@ -1,15 +1,15 @@
 // PLACEHOLDER DATA: replace with real projects.
 //
 // title  : project name
-// role   : what you did, e.g. "EDIT / COLOR / SOUND"
-// year   : e.g. "2026"
+// role   : what you did, e.g. "Edit and color". Hidden when empty.
+// year   : e.g. "2026". Hidden when empty.
 // url    : link to the video (YouTube, Vimeo, Instagram, ...).
-//          Leave empty and the card shows "COMING SOON" and is not clickable.
-// image  : thumbnail path, e.g. "/work/project-01.jpg" (put the file in public/work).
-//          Leave empty and the card shows a placeholder box instead.
+//          Leave empty and the card shows "Coming soon" and is not clickable.
+// image  : 16:10 thumbnail, e.g. "/work/project-01.jpg" (put the file in public/work).
+//          Leave empty and a sample illustration shows instead.
 export const projects = [
-  { title: "Project Title 01", role: "YOUR ROLE", year: "YEAR", url: "", image: "" },
-  { title: "Project Title 02", role: "YOUR ROLE", year: "YEAR", url: "", image: "" },
-  { title: "Project Title 03", role: "YOUR ROLE", year: "YEAR", url: "", image: "" },
-  { title: "Project Title 04", role: "YOUR ROLE", year: "YEAR", url: "", image: "" },
+  { title: "Project title one", role: "", year: "", url: "", image: "" },
+  { title: "Project title two", role: "", year: "", url: "", image: "" },
+  { title: "Project title three", role: "", year: "", url: "", image: "" },
+  { title: "Project title four", role: "", year: "", url: "", image: "" },
 ];

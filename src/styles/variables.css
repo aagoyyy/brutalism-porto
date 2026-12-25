@@ -1,16 +1,9 @@
 :root {
-    --black: #111111;
-    --white: #f1f0eb;
-    --red: #ff3030;
-    --grey: #777777;
-    --border: rgba(17, 17, 17, 0.25);
-  
-    --font-display: "Anton", sans-serif;
-    --font-body: "Inter", sans-serif;
-    --font-mono: "Space Mono", monospace;
-  
-    --container: 1440px;
-    --gutter: 5vw;
-  
-    --ease: cubic-bezier(0.22, 1, 0.36, 1);
-  }
+  --black: #0d0d0d;
+  --white: #ffffff;
+  --red: #ff2a1f;
+  --grey: #d9d9d9;
+
+  --font: "Archivo", "Arial Black", Arial, sans-serif;
+  --gutter: clamp(20px, 4vw, 72px);
+}

@@ -1,6 +1,6 @@
 # AGOYY Portfolio
 
-Single-page brutalist portfolio for a video editor, built with React, Vite, and Framer Motion.
+Single-page portfolio for a video editor, built with React, Vite, and Framer Motion.
 
 ## Run it
 
@@ -18,7 +18,6 @@ npm run dev
 | Projects in the Work section | `src/data/projects.js` |
 | About text, email, and social links | `src/data/profile.js` |
 | Project thumbnails | `public/work/`, then set `image` in `src/data/projects.js` |
-| Hero showreel | `public/`, then set `showreel` in `src/data/profile.js` |
 | Your photo | `public/`, then set `photo` in `src/data/profile.js` |
 | Page title, description, and link preview | `index.html` |
 | Link preview image (1200 x 630) | `public/og-image.png` |
@@ -26,5 +25,5 @@ npm run dev
 
 ## Before publishing
 
-- Replace the placeholder values in `src/data/` (`YOUR ...`, `Project Title ...`).
+- Replace the placeholder projects in `src/data/projects.js`, and add your photo, email, and social links in `src/data/profile.js`.
 - Set `og:image` in `index.html` to a full URL with the site's domain.

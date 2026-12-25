@@ -1,46 +1,39 @@
-import { motion } from "framer-motion";
-import ImagePlaceholder from "../components/ImagePlaceholder";
 import { about } from "../data/profile";
 
-const easing = [0.22, 1, 0.36, 1];
-
 function About() {
+  const facts = about.facts.filter((fact) => fact.value);
+
   return (
     <section className="about" id="about" aria-labelledby="about-title">
-      <div className="about-content">
+      <div className="about-photo">
+        {about.photo ? (
+          <img src={about.photo} alt="Portrait of AGOYY" loading="lazy" />
+        ) : (
+          <img
+            className="is-sample"
+            src="/samples/sample-portrait.webp"
+            alt="Illustrated character wearing headphones and round glasses"
+            width="960"
+            height="1200"
+            loading="lazy"
+          />
+        )}
+      </div>
+
+      <div className="about-text">
         <h2 className="section-title" id="about-title">
-          ABOUT <span>ME</span>
+          {about.statement}
         </h2>
+        <p>{about.bio}</p>
 
-        <motion.div
-          className="about-grid"
-          initial={{ opacity: 0, y: 40 }}
-          whileInView={{ opacity: 1, y: 0 }}
-          viewport={{ once: true, amount: 0.2 }}
-          transition={{ duration: 0.7, ease: easing }}
-        >
-          <div className="about-photo">
-            {about.photo ? (
-              <img src={about.photo} alt="Portrait of AGOYY" loading="lazy" />
-            ) : (
-              <ImagePlaceholder label="YOUR PHOTO" note="4:5" />
-            )}
-          </div>
-
-          <div>
-            <p className="about-statement">{about.statement}</p>
-            <p className="about-bio">{about.bio}</p>
-
-            <dl className="about-facts">
-              {about.facts.map((fact) => (
-                <div key={fact.label}>
-                  <dt>{fact.label}</dt>
-                  <dd>{fact.value}</dd>
-                </div>
-              ))}
-            </dl>
-          </div>
-        </motion.div>
+        <dl>
+          {facts.map((fact) => (
+            <div key={fact.label}>
+              <dt>{fact.label}</dt>
+              <dd>{fact.value}</dd>
+            </div>
+          ))}
+        </dl>
       </div>
     </section>
   );
