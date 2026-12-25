@@ -1,14 +1,11 @@
 import { useEffect } from "react";
 import Navbar from "../components/Navbar";
 import Rise from "../components/Rise";
+import { getMeta } from "../lib/meta";
 
 function NotFound() {
   useEffect(() => {
-    const before = document.title;
-    document.title = "Page not found | Yoga Imam Sumbadri";
-    return () => {
-      document.title = before;
-    };
+    document.title = getMeta("/404").title;
   }, []);
 
   return (

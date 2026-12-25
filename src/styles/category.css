@@ -13,15 +13,14 @@
   padding: 0 var(--gutter);
 }
 
+.category-head p {
+  max-width: 22em;
+  color: var(--soft);
+}
+
 .category h1 {
   font-size: clamp(44px, 6vw, 104px);
   line-height: 1.05;
-}
-
-.category-count {
-  flex-shrink: 0;
-  color: var(--soft);
-  font-variant-numeric: tabular-nums;
 }
 
 .stage {
@@ -214,6 +213,10 @@
 }
 
 @media (max-width: 800px) {
+  .category-head {
+    display: block;
+  }
+
   .stage {
     --height: min(50svh, 118vw);
   }
