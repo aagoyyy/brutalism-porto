@@ -6,6 +6,7 @@ import Navbar from "../components/Navbar";
 import Rise from "../components/Rise";
 import VideoFrame from "../components/VideoFrame";
 import { work } from "../data/work";
+import { getMeta } from "../lib/meta";
 import { toSeconds } from "../lib/video";
 import NotFound from "./NotFound";
 
@@ -154,15 +155,11 @@ function Slider({ category }) {
 }
 
 function CategoryPage({ category }) {
-  const { title, videos } = category;
+  const { slug, title, text, videos } = category;
 
   useEffect(() => {
-    const before = document.title;
-    document.title = `${title} | Yoga Imam Sumbadri`;
-    return () => {
-      document.title = before;
-    };
-  }, [title]);
+    document.title = getMeta(`/work/${slug}`).title;
+  }, [slug]);
 
   return (
     <main className="category">
@@ -171,6 +168,7 @@ function CategoryPage({ category }) {
         <h1 aria-label={title}>
           <Rise text={title} delay={0.15} />
         </h1>
+        <p>{text}</p>
       </div>
 
       {videos.length ? (
