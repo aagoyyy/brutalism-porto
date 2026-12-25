@@ -1,16 +1,28 @@
-# React + Vite
+# AGOYY Portfolio
 
-This template provides a minimal setup to get React working in Vite with HMR and some ESLint rules.
+Single-page brutalist portfolio for a video editor, built with React, Vite, and Framer Motion.
 
-Currently, two official plugins are available:
+## Run it
 
-- [@vitejs/plugin-react](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react) uses [Oxc](https://oxc.rs)
-- [@vitejs/plugin-react-swc](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react-swc) uses [SWC](https://swc.rs/)
+```bash
+npm install
+npm run dev
+```
 
-## React Compiler
+`npm run build` creates the production site in `dist/`, `npm run preview` serves that build, and `npm run lint` checks the code.
 
-The React Compiler is not enabled on this template because of its impact on dev & build performances. To add it, see [this documentation](https://react.dev/learn/react-compiler/installation).
+## Edit the content
 
-## Expanding the ESLint configuration
+| What | Where |
+| --- | --- |
+| Projects in the Work section | `src/data/projects.js` |
+| About text, email, and social links | `src/data/profile.js` |
+| Project thumbnails | `public/work/` |
+| Page title, description, and link preview | `index.html` |
+| Link preview image (1200 x 630) | `public/og-image.png` |
+| Colors and fonts | `src/styles/variables.css` |
 
-If you are developing a production application, we recommend using TypeScript with type-aware lint rules enabled. Check out the [TS template](https://github.com/vitejs/vite/tree/main/packages/create-vite/template-react-ts) for information on how to integrate TypeScript and [`typescript-eslint`](https://typescript-eslint.io) in your project.
+## Before publishing
+
+- Replace the placeholder values in `src/data/` (`YOUR ...`, `Project Title ...`).
+- Set `og:image` in `index.html` to a full URL with the site's domain.
