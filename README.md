@@ -17,6 +17,7 @@ npm run dev
 | --- | --- |
 | Projects in the Work section | `src/data/projects.js` |
 | About text, email, and social links | `src/data/profile.js` |
+| Showreel, in the headline and full screen | `public/reel/`, then set `showreel` in `src/data/profile.js` |
 | Project thumbnails | `public/work/`, then set `image` in `src/data/projects.js` |
 | Your photo | `public/`, then set `photo` in `src/data/profile.js` |
 | Page title, description, and link preview | `index.html` |
@@ -26,4 +27,5 @@ npm run dev
 ## Before publishing
 
 - Replace the placeholder projects in `src/data/projects.js`, and add your photo, email, and social links in `src/data/profile.js`.
+- Replace the test footage in `public/reel/` with your own.
 - Set `og:image` in `index.html` to a full URL with the site's domain.

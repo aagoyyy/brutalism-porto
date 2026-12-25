@@ -50,7 +50,8 @@ h3,
   background: var(--white);
 }
 
-a:focus-visible {
+a:focus-visible,
+button:focus-visible {
   outline: 3px solid currentColor;
   outline-offset: 4px;
 }

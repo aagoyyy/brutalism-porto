@@ -1,4 +1,15 @@
-// Content for the About and Contact sections.
+// Content for the hero showreel, About and Contact sections.
+
+// TEST FOOTAGE: replace the files in public/reel with your own.
+export const showreel = {
+  // Plays silently inside the headline letters. Keep it short and under 2 MB.
+  // List .webm first (smaller) and .mp4 second (plays everywhere).
+  loop: ["/reel/test.webm", "/reel/test.mp4"],
+  // The full reel with sound, opened from the headline.
+  full: ["/reel/test.webm", "/reel/test.mp4"],
+  // A bright still from the loop, shown until it loads.
+  poster: "/reel/test.jpg",
+};
 
 export const about = {
   // Your photo, portrait 4:5 works best, e.g. "/photo.jpg" (put the file in public).
