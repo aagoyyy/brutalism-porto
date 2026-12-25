@@ -36,6 +36,14 @@ function Contact() {
           >
             Instagram @{contact.instagram}
           </a>
+          <a
+            className="button is-outline"
+            href={contact.linkedin}
+            target="_blank"
+            rel="noopener noreferrer"
+          >
+            LinkedIn
+          </a>
         </div>
         <footer>
           <span>© 2026 {about.name}</span>

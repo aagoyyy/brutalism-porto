@@ -1,9 +1,14 @@
 /* NAVIGATION */
 .navbar {
+  position: sticky;
+  top: 0;
+  z-index: 20;
   display: grid;
   grid-template-columns: 1fr auto 1fr;
   align-items: center;
-  padding: 18px var(--gutter);
+  height: var(--nav);
+  padding: 0 var(--gutter);
+  background: var(--ivory);
 }
 
 .navbar-logo {
@@ -94,9 +99,12 @@
 }
 
 @media (max-width: 700px) {
+  :root {
+    --nav: 62px;
+  }
+
   .navbar {
     grid-template-columns: 1fr auto;
-    padding-block: 12px;
   }
 
   .navbar-logo {
