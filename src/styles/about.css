@@ -1,0 +1,68 @@
+/* ================================
+   ABOUT SECTION
+================================ */
+
+.about {
+  padding: 110px var(--gutter);
+  border-top: 1px solid var(--black);
+}
+
+.about-content {
+  max-width: var(--container);
+  margin: 0 auto;
+}
+
+.about-grid {
+  display: grid;
+  grid-template-columns: 7fr 5fr;
+  gap: 64px;
+}
+
+.about-statement {
+  font-family: var(--font-display);
+  font-size: clamp(36px, 5vw, 76px);
+  line-height: 1.08;
+  text-transform: uppercase;
+}
+
+.about-bio {
+  font-size: clamp(16px, 1.3vw, 19px);
+  font-weight: 500;
+  line-height: 1.6;
+}
+
+.about-facts {
+  margin-top: 40px;
+  border-top: 1px solid var(--black);
+  font-family: var(--font-mono);
+  font-size: 13px;
+}
+
+.about-facts div {
+  display: flex;
+  justify-content: space-between;
+  gap: 24px;
+  padding: 16px 0;
+  border-bottom: 1px solid var(--black);
+}
+
+.about-facts dt {
+  flex-shrink: 0;
+  font-weight: 700;
+}
+
+.about-facts dd {
+  text-align: right;
+}
+
+@media (max-width: 768px) {
+  .about {
+    padding-top: 72px;
+    padding-bottom: 72px;
+  }
+
+  .about-grid {
+    grid-template-columns: 1fr;
+    gap: 32px;
+  }
+}

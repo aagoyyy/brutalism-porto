@@ -46,7 +46,7 @@ function Work() {
   return (
     <section className="work" id="work" aria-labelledby="work-title">
       <div className="work-content">
-        <h2 className="work-title" id="work-title">
+        <h2 className="section-title" id="work-title">
           SELECTED <span>WORK</span>
         </h2>
 

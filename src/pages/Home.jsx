@@ -1,6 +1,8 @@
 import Navbar from "../components/Navbar";
 import Hero from "../sections/Hero";
 import Work from "../sections/Work";
+import About from "../sections/About";
+import Contact from "../sections/Contact";
 
 function Home() {
   return (
@@ -8,6 +10,8 @@ function Home() {
       <Navbar />
       <Hero />
       <Work />
+      <About />
+      <Contact />
     </main>
   );
 }

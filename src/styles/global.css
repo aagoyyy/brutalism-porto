@@ -2,7 +2,10 @@
 
 @import "./variables.css";
 @import "./reset.css";
+@import "./section.css";
 @import "./work.css";
+@import "./about.css";
+@import "./contact.css";
 
 body {
   background: var(--white);

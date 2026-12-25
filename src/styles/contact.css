@@ -1,0 +1,115 @@
+/* ================================
+   CONTACT SECTION
+================================ */
+
+.contact {
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  gap: 72px;
+  min-height: 100svh;
+  padding: 110px var(--gutter) 28px;
+  color: var(--white);
+  background: var(--black);
+}
+
+.contact-content,
+.contact-footer {
+  width: 100%;
+  max-width: var(--container);
+  margin: 0 auto;
+}
+
+.contact-title {
+  font-size: clamp(76px, 15vw, 220px);
+  letter-spacing: 0;
+}
+
+.contact-email {
+  display: inline-block;
+  font-family: var(--font-display);
+  font-size: clamp(26px, 4vw, 56px);
+  line-height: 1.2;
+  overflow-wrap: anywhere;
+}
+
+a.contact-email {
+  border-bottom: 3px solid var(--red);
+  transition: color 0.25s ease;
+}
+
+a.contact-email:hover {
+  color: var(--red);
+}
+
+.contact-socials {
+  margin-top: 56px;
+  border-top: 1px solid var(--white);
+}
+
+.contact-socials li {
+  border-bottom: 1px solid var(--white);
+}
+
+.contact-socials a,
+.contact-socials div {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 20px;
+  padding: 18px 0;
+  font-family: var(--font-display);
+  font-size: clamp(24px, 2.6vw, 36px);
+  line-height: 1.2;
+  text-transform: uppercase;
+  transition:
+    padding 0.25s ease,
+    color 0.25s ease,
+    background 0.25s ease;
+}
+
+.contact-socials a:hover {
+  padding-right: 20px;
+  padding-left: 20px;
+  color: var(--black);
+  background: var(--red);
+}
+
+.contact-socials small {
+  font-family: var(--font-mono);
+  font-size: 12px;
+  font-weight: 700;
+}
+
+.contact-footer {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 20px;
+  font-family: var(--font-mono);
+  font-size: 12px;
+  font-weight: 700;
+}
+
+.contact-footer a {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 10px 0;
+  transition: color 0.25s ease;
+}
+
+.contact-footer a:hover {
+  color: var(--red);
+}
+
+.contact a:focus-visible {
+  outline: 3px solid var(--red);
+  outline-offset: 4px;
+}
+
+@media (max-width: 768px) {
+  .contact {
+    padding-top: 72px;
+  }
+}

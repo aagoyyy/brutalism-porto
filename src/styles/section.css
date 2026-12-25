@@ -1,0 +1,20 @@
+/* Shared section heading */
+
+.section-title {
+  margin-bottom: 48px;
+  font-family: var(--font-display);
+  font-size: clamp(56px, 10vw, 150px);
+  font-weight: 400;
+  line-height: 0.95;
+  letter-spacing: -0.02em;
+}
+
+.section-title span {
+  color: var(--red);
+}
+
+@media (max-width: 768px) {
+  .section-title {
+    margin-bottom: 32px;
+  }
+}
