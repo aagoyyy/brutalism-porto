@@ -2,7 +2,8 @@ import { useEffect, useRef } from "react";
 import { useAnimationFrame, useReducedMotion } from "framer-motion";
 
 // One line of type that fills its container and widens near the pointer.
-function StretchText({ text }) {
+// `limit` is how far the line may be stretched past its natural width.
+function StretchText({ text, limit = 1.15 }) {
   const reducedMotion = useReducedMotion();
   const line = useRef(null);
   const target = useRef(0.5);
@@ -28,7 +29,7 @@ function StretchText({ text }) {
   }, []);
 
   useAnimationFrame((_, delta) => {
-    if (!visible.current) return;
+    if (!visible.current || !line.current) return;
     position.current = reducedMotion
       ? -99
       : position.current +
@@ -48,7 +49,7 @@ function StretchText({ text }) {
       const stretch = 95 + (pull[i] - mean) * 62;
       letter.style.fontStretch = `${Math.max(62, Math.min(125, stretch))}%`;
     });
-    line.current.style.transform = `scaleX(${Math.min(1.15, width / line.current.offsetWidth)})`;
+    line.current.style.transform = `scaleX(${Math.min(limit, width / line.current.offsetWidth)})`;
   });
 
   return (

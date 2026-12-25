@@ -8,7 +8,7 @@ import {
   useSpring,
   useTransform,
 } from "framer-motion";
-import { projects } from "../data/projects";
+import { work } from "../data/work";
 
 const heading = "Selected work".split(" ");
 
@@ -22,12 +22,10 @@ function Word({ word, index, enter }) {
 
 function ProjectCard({ project, index, count, progress }) {
   const reducedMotion = useReducedMotion();
-  const { title, role, year, url, image } = project;
-  const Tag = url ? "a" : "div";
-  const linkProps = url
-    ? { href: url, target: "_blank", rel: "noopener noreferrer" }
-    : {};
-  const details = [role, year].filter(Boolean).join(", ");
+  const { slug, title, theme, image, videos } = project;
+  const amount = videos.length;
+  const Tag = amount ? "a" : "div";
+  const linkProps = amount ? { href: `/work/${slug}` } : {};
   const words = title.split(" ");
 
   // `enter` runs while this card slides in, `leave` while the next covers it.
@@ -40,7 +38,7 @@ function ProjectCard({ project, index, count, progress }) {
   return (
     <li>
       <motion.div className="work-frame" style={reducedMotion ? undefined : { scale, rotate }}>
-        <Tag className={`work-card${image ? " has-image" : ""}`} {...linkProps}>
+        <Tag className={`work-card theme-${theme}${image ? " has-image" : ""}`} {...linkProps}>
           {image && (
             <motion.img
               src={image}
@@ -64,8 +62,8 @@ function ProjectCard({ project, index, count, progress }) {
             )}
           </h3>
           <div className="work-info">
-            <span>{details}</span>
-            <span>{url ? "Watch video" : "Coming soon"}</span>
+            <span>{amount > 0 && `${amount} ${amount === 1 ? "video" : "videos"}`}</span>
+            <span>{amount ? "Watch" : "Coming soon"}</span>
           </div>
         </Tag>
       </motion.div>
@@ -116,12 +114,12 @@ function Work() {
         onPointerMove={onPointerMove}
         onPointerLeave={() => setLabel("")}
       >
-        {projects.map((project, index) => (
+        {work.map((project, index) => (
           <ProjectCard
-            key={project.title}
+            key={project.slug}
             project={project}
             index={index}
-            count={projects.length}
+            count={work.length}
             progress={scrollYProgress}
           />
         ))}

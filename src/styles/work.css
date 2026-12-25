@@ -28,20 +28,6 @@
   height: 100%;
   padding: 32px var(--gutter) 36px;
   overflow: hidden;
-  background: var(--red);
-}
-
-.work-stack li:nth-child(4n + 2) .work-card {
-  background: var(--grey);
-}
-
-.work-stack li:nth-child(4n + 3) .work-card {
-  color: var(--white);
-  background: var(--black);
-}
-
-.work-stack li:nth-child(4n) .work-card {
-  background: var(--white);
 }
 
 /* One word per line, as large as the longest word and the height allow */

@@ -57,7 +57,7 @@ section:focus,
   content: attr(data-text) / "";
   position: absolute;
   inset: 0;
-  color: var(--black);
+  color: var(--fg, var(--black));
   transition: transform 0.35s cubic-bezier(0.76, 0, 0.24, 1);
 }
 

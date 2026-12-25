@@ -1,4 +1,3 @@
-import CutLinks from "../components/CutLinks";
 import Intro from "../components/Intro";
 import Navbar from "../components/Navbar";
 import About from "../sections/About";
@@ -17,7 +16,6 @@ function Home() {
       <Work />
       <About />
       <Contact />
-      <CutLinks />
     </main>
   );
 }

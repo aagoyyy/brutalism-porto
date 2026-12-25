@@ -15,10 +15,10 @@ npm run dev
 
 | What | Where |
 | --- | --- |
-| Projects in the Work section | `src/data/projects.js` |
+| The four kinds of work and their videos | `src/data/work.js` |
 | About text, email, and social links | `src/data/profile.js` |
 | Showreel, in the headline and full screen | `public/reel/`, then set `showreel` in `src/data/profile.js` |
-| Project thumbnails | `public/work/`, then set `image` in `src/data/projects.js` |
+| Card and video images | `public/work/`, then set `image` in `src/data/work.js` |
 | Your photo | `public/`, then set `photo` in `src/data/profile.js` |
 | Page title, description, and link preview | `index.html` |
 | Link preview image (1200 x 630) | `public/og-image.png` |
@@ -26,5 +26,6 @@ npm run dev
 
 ## Before publishing
 
-- Add a link and image to each card in `src/data/projects.js`, and add your photo, email, and social links in `src/data/profile.js`.
+- Add videos and images in `src/data/work.js`, and add your photo, email, and social links in `src/data/profile.js`.
 - Set `og:image` in `index.html` to a full URL with the site's domain.
+- Set the host to serve `index.html` for every path, so `/work/...` pages open directly.

@@ -42,6 +42,7 @@ function MovingHeadline({ opening, onOpened, filled }) {
   }, []);
 
   useAnimationFrame((_, delta) => {
+    if (!heading.current) return; // the page has just changed
     // Far off to the side means no letter is pulled: a still headline.
     if (reducedMotion) position.current = -99;
     else if (!opening) {
