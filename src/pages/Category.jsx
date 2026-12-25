@@ -72,6 +72,16 @@ function Loops({ videos }) {
 
 function Strip({ videos }) {
   const row = useRef(null);
+  const [overflows, setOverflows] = useState(false);
+
+  useEffect(() => {
+    const observer = new ResizeObserver(([entry]) => {
+      setOverflows(entry.target.scrollWidth > entry.target.clientWidth + 1);
+    });
+    observer.observe(row.current);
+    return () => observer.disconnect();
+  }, []);
+
   const slide = (direction) =>
     row.current.scrollBy({ left: direction * row.current.clientWidth * 0.7 });
 
@@ -85,14 +95,16 @@ function Strip({ videos }) {
           </article>
         ))}
       </div>
-      <div className="strip-buttons">
-        <button type="button" className="button" onClick={() => slide(-1)}>
-          Previous
-        </button>
-        <button type="button" className="button" onClick={() => slide(1)}>
-          Next
-        </button>
-      </div>
+      {overflows && (
+        <div className="strip-buttons">
+          <button type="button" className="button" onClick={() => slide(-1)}>
+            Previous
+          </button>
+          <button type="button" className="button" onClick={() => slide(1)}>
+            Next
+          </button>
+        </div>
+      )}
     </div>
   );
 }

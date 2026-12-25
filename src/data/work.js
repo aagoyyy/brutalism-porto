@@ -1,3 +1,6 @@
+// DUMMY VIDEOS: replace every /dummy/ entry before publishing, then delete
+// public/dummy.
+//
 // The four kinds of work. Each one is a card on the home page and, once it has
 // videos, a page of its own at /work/<slug>.
 //
@@ -24,7 +27,23 @@ export const work = [
     theme: "red",
     layout: "feature",
     image: "",
-    videos: [],
+    videos: [
+      {
+        title: "Dummy video 1",
+        url: "/dummy/talking-head-1.mp4",
+        image: "/dummy/talking-head-1.jpg",
+      },
+      {
+        title: "Dummy video 2",
+        url: "/dummy/talking-head-2.mp4",
+        image: "/dummy/talking-head-2.jpg",
+      },
+      {
+        title: "Dummy video 3",
+        url: "/dummy/talking-head-3.mp4",
+        image: "/dummy/talking-head-3.jpg",
+      },
+    ],
   },
   {
     slug: "motion-graphics",
@@ -32,7 +51,23 @@ export const work = [
     theme: "grey",
     layout: "loops",
     image: "",
-    videos: [],
+    videos: [
+      {
+        title: "Dummy video 1",
+        url: "/dummy/motion-graphics-1.mp4",
+        image: "/dummy/motion-graphics-1.jpg",
+      },
+      {
+        title: "Dummy video 2",
+        url: "/dummy/motion-graphics-2.mp4",
+        image: "/dummy/motion-graphics-2.jpg",
+      },
+      {
+        title: "Dummy video 3",
+        url: "/dummy/motion-graphics-3.mp4",
+        image: "/dummy/motion-graphics-3.jpg",
+      },
+    ],
   },
   {
     slug: "organic-social-content",
@@ -40,7 +75,23 @@ export const work = [
     theme: "black",
     layout: "strip",
     image: "",
-    videos: [],
+    videos: [
+      {
+        title: "Dummy video 1",
+        url: "/dummy/organic-social-content-1.mp4",
+        image: "/dummy/organic-social-content-1.jpg",
+      },
+      {
+        title: "Dummy video 2",
+        url: "/dummy/organic-social-content-2.mp4",
+        image: "/dummy/organic-social-content-2.jpg",
+      },
+      {
+        title: "Dummy video 3",
+        url: "/dummy/organic-social-content-3.mp4",
+        image: "/dummy/organic-social-content-3.jpg",
+      },
+    ],
   },
   {
     slug: "longform",
@@ -48,6 +99,37 @@ export const work = [
     theme: "white",
     layout: "cinema",
     image: "",
-    videos: [],
+    videos: [
+      {
+        title: "Dummy video 1",
+        url: "/dummy/longform-1.mp4",
+        image: "/dummy/longform-1.jpg",
+        chapters: [
+          ["0:00", "Part one"],
+          ["0:04", "Part two"],
+          ["0:08", "Part three"],
+        ],
+      },
+      {
+        title: "Dummy video 2",
+        url: "/dummy/longform-2.mp4",
+        image: "/dummy/longform-2.jpg",
+        chapters: [
+          ["0:00", "Part one"],
+          ["0:04", "Part two"],
+          ["0:08", "Part three"],
+        ],
+      },
+      {
+        title: "Dummy video 3",
+        url: "/dummy/longform-3.mp4",
+        image: "/dummy/longform-3.jpg",
+        chapters: [
+          ["0:00", "Part one"],
+          ["0:04", "Part two"],
+          ["0:08", "Part three"],
+        ],
+      },
+    ],
   },
 ];

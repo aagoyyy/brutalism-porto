@@ -26,6 +26,6 @@ npm run dev
 
 ## Before publishing
 
-- Add videos and images in `src/data/work.js`, and add your photo, email, and social links in `src/data/profile.js`.
+- Replace the dummy videos in `src/data/work.js`, delete `public/dummy/`, and add your photo, email, and social links in `src/data/profile.js`.
 - Set `og:image` in `index.html` to a full URL with the site's domain.
 - Set the host to serve `index.html` for every path, so `/work/...` pages open directly.
