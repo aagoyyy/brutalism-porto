@@ -1,0 +1,16 @@
+:root {
+    --black: #111111;
+    --white: #f1f0eb;
+    --red: #ff3030;
+    --grey: #777777;
+    --border: rgba(17, 17, 17, 0.25);
+  
+    --font-display: "Anton", sans-serif;
+    --font-body: "Inter", sans-serif;
+    --font-mono: "Space Mono", monospace;
+  
+    --container: 1440px;
+    --gutter: 5vw;
+  
+    --ease: cubic-bezier(0.22, 1, 0.36, 1);
+  }
