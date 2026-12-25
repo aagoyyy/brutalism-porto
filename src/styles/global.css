@@ -2,6 +2,7 @@
 
 @import "./variables.css";
 @import "./reset.css";
+@import "./work.css";
 
 body {
   background: var(--white);
