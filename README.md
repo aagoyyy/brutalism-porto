@@ -17,7 +17,8 @@ npm run dev
 | --- | --- |
 | Projects in the Work section | `src/data/projects.js` |
 | About text, email, and social links | `src/data/profile.js` |
-| Project thumbnails | `public/work/` |
+| Project thumbnails | `public/work/`, then set `image` in `src/data/projects.js` |
+| Your photo | `public/`, then set `photo` in `src/data/profile.js` |
 | Page title, description, and link preview | `index.html` |
 | Link preview image (1200 x 630) | `public/og-image.png` |
 | Colors and fonts | `src/styles/variables.css` |

@@ -1,5 +1,6 @@
 import { motion } from "framer-motion";
 import { ArrowUpRight } from "lucide-react";
+import ImagePlaceholder from "../components/ImagePlaceholder";
 import { projects } from "../data/projects";
 
 const easing = [0.22, 1, 0.36, 1];
@@ -17,9 +18,9 @@ function ProjectCard({ project, number }) {
         {image ? (
           <img src={image} alt="" loading="lazy" />
         ) : (
-          <span className="work-media-number" aria-hidden="true">
-            {number}
-          </span>
+          <ImagePlaceholder label="PROJECT THUMBNAIL" note="16:9">
+            <span className="work-media-number">{number}</span>
+          </ImagePlaceholder>
         )}
       </div>
 

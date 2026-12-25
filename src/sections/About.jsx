@@ -1,4 +1,5 @@
 import { motion } from "framer-motion";
+import ImagePlaceholder from "../components/ImagePlaceholder";
 import { about } from "../data/profile";
 
 const easing = [0.22, 1, 0.36, 1];
@@ -18,9 +19,16 @@ function About() {
           viewport={{ once: true, amount: 0.2 }}
           transition={{ duration: 0.7, ease: easing }}
         >
-          <p className="about-statement">{about.statement}</p>
+          <div className="about-photo">
+            {about.photo ? (
+              <img src={about.photo} alt="Portrait of AGOYY" loading="lazy" />
+            ) : (
+              <ImagePlaceholder label="YOUR PHOTO" note="4:5" />
+            )}
+          </div>
 
           <div>
+            <p className="about-statement">{about.statement}</p>
             <p className="about-bio">{about.bio}</p>
 
             <dl className="about-facts">
