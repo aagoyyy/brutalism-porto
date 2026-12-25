@@ -300,11 +300,12 @@ li:nth-child(3) > .step {
 
 .contact h2 {
   max-width: 9.5em;
-  font-size: clamp(52px, 9vw, 160px);
+  font-size: clamp(50px, 8.4vw, 150px);
   line-height: 0.98;
 }
 
 .contact > p {
+  max-width: 30em;
   margin-top: 24px;
   font-size: clamp(18px, 1.5vw, 22px);
 }

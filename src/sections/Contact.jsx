@@ -15,10 +15,13 @@ function Contact() {
   return (
     <section className="contact-wrap" id="contact" ref={section} aria-labelledby="contact-title">
       <motion.div className="contact" style={reducedMotion ? undefined : { scale }}>
-        <h2 id="contact-title" aria-label="Got footage waiting for an edit?">
-          <Rise text="Got footage waiting for an edit?" />
+        <h2 id="contact-title" aria-label="Let’s make something worth watching">
+          <Rise text="Let’s make something worth watching" />
         </h2>
-        <p>Send me a message and tell me what you’re making.</p>
+        <p>
+          I’m open to freelance projects and job opportunities. Got a project?
+          Message me on WhatsApp. Hiring? Email works best.
+        </p>
         <div className="contact-links">
           <a
             className="button"
@@ -47,6 +50,11 @@ function Contact() {
           >
             LinkedIn
           </a>
+          {contact.cv && (
+            <a className="button is-outline" href={contact.cv} target="_blank" rel="noopener noreferrer">
+              CV
+            </a>
+          )}
         </div>
         <footer>
           <span>© 2026 {about.name}</span>

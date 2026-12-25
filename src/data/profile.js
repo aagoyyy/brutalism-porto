@@ -48,4 +48,7 @@ export const contact = {
   email: "yoga.yoks25@gmail.com",
   instagram: "mr.agoyy__",
   linkedin: "https://www.linkedin.com/in/yoga-imam-sumbadri/",
+  // e.g. "/yoga-imam-sumbadri-cv.pdf" (put the file in public). The button is
+  // hidden while this is empty.
+  cv: "",
 };
