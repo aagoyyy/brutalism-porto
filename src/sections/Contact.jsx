@@ -28,6 +28,9 @@ function Contact() {
           >
             WhatsApp
           </a>
+          <a className="button is-outline" href={`mailto:${contact.email}`}>
+            Email
+          </a>
           <a
             className="button is-outline"
             href={`https://www.instagram.com/${contact.instagram}/`}

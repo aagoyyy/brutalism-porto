@@ -45,6 +45,7 @@ export const steps = [
 
 export const contact = {
   whatsapp: "62881082125699", // country code first, no plus sign
+  email: "yoga.yoks25@gmail.com",
   instagram: "mr.agoyy__",
   linkedin: "https://www.linkedin.com/in/yoga-imam-sumbadri/",
 };
