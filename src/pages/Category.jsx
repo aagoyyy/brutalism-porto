@@ -1,186 +1,195 @@
 import { useEffect, useRef, useState } from "react";
-import {
-  motion,
-  useMotionTemplate,
-  useReducedMotion,
-  useScroll,
-  useTransform,
-} from "framer-motion";
+import { AnimatePresence, motion } from "framer-motion";
+import { ChevronLeft, ChevronRight } from "lucide-react";
 import { useParams } from "react-router-dom";
 import Navbar from "../components/Navbar";
-import StretchText from "../components/StretchText";
+import Rise from "../components/Rise";
 import VideoFrame from "../components/VideoFrame";
 import { work } from "../data/work";
 import { toSeconds } from "../lib/video";
 import NotFound from "./NotFound";
 
-// Opens like a shutter as it scrolls into view.
-function Reveal({ children, className }) {
-  const reducedMotion = useReducedMotion();
-  const box = useRef(null);
-  const { scrollYProgress } = useScroll({
-    target: box,
-    offset: ["start 0.98", "start 0.55"],
-  });
-  const closed = useTransform(scrollYProgress, [0, 1], [50, 0]);
-  const clipPath = useMotionTemplate`inset(${closed}% 0 ${closed}% 0)`;
-  return (
-    <motion.div className={className} ref={box} style={reducedMotion ? undefined : { clipPath }}>
-      {children}
-    </motion.div>
-  );
-}
+const spring = { type: "spring", stiffness: 170, damping: 26 };
 
-function Caption({ video }) {
-  return (
-    <div className="caption">
-      <h2>{video.title}</h2>
-      {video.note && <p>{video.note}</p>}
-    </div>
-  );
-}
+function Slider({ category }) {
+  const { videos, wide } = category;
+  const [index, setIndex] = useState(0);
+  const [start, setStart] = useState(null);
+  const dragged = useRef(0);
+  const video = videos[index];
 
-function Feature({ videos }) {
-  return (
-    <div className="feature">
-      {videos.map((video) => (
-        <article key={video.url}>
-          <Caption video={video} />
-          <Reveal>
-            <VideoFrame video={video} />
-          </Reveal>
-        </article>
-      ))}
-    </div>
-  );
-}
-
-function Loops({ videos }) {
-  return (
-    <div className="loops">
-      {videos.map((video) => (
-        <article key={video.url}>
-          <Reveal>
-            <VideoFrame video={video} loop />
-          </Reveal>
-          <Caption video={video} />
-        </article>
-      ))}
-    </div>
-  );
-}
-
-function Strip({ videos }) {
-  const row = useRef(null);
-  const [overflows, setOverflows] = useState(false);
-
-  useEffect(() => {
-    const observer = new ResizeObserver(([entry]) => {
-      setOverflows(entry.target.scrollWidth > entry.target.clientWidth + 1);
-    });
-    observer.observe(row.current);
-    return () => observer.disconnect();
-  }, []);
-
-  const slide = (direction) =>
-    row.current.scrollBy({ left: direction * row.current.clientWidth * 0.7 });
+  // The row goes round, so there is always a video on both sides.
+  const go = (next) => {
+    const wrapped = (next + videos.length) % videos.length;
+    if (wrapped === index) return;
+    setStart(null);
+    setIndex(wrapped);
+  };
 
   return (
-    <div className="strip">
-      <div className="strip-row" ref={row} tabIndex={0} role="group" aria-label="Videos, scroll sideways">
-        {videos.map((video) => (
-          <article key={video.url}>
-            <VideoFrame video={video} />
-            <Caption video={video} />
-          </article>
-        ))}
+    <>
+      <motion.div
+        className={`stage${wide ? " is-wide" : ""}`}
+        role="group"
+        aria-label="Videos. Use the arrow keys, drag, or press a side video."
+        initial={{ opacity: 0 }}
+        animate={{ opacity: 1 }}
+        transition={{ duration: 0.6 }}
+        onKeyDown={(event) => {
+          if (event.target.tagName === "VIDEO") return;
+          if (event.key === "ArrowRight") go(index + 1);
+          if (event.key === "ArrowLeft") go(index - 1);
+        }}
+        onPanStart={() => {
+          dragged.current = 0;
+        }}
+        onPan={(_, info) => {
+          dragged.current = info.offset.x;
+        }}
+        onPanEnd={(_, info) => {
+          if (info.offset.x < -50) go(index + 1);
+          if (info.offset.x > 50) go(index - 1);
+        }}
+        onClickCapture={(event) => {
+          // A drag that ends on a video is not a press.
+          if (Math.abs(dragged.current) > 10) {
+            event.preventDefault();
+            event.stopPropagation();
+          }
+          dragged.current = 0;
+        }}
+      >
+        {videos.map((item, i) => {
+          const half = Math.floor(videos.length / 2);
+          let offset = i - index;
+          if (videos.length > 2) {
+            if (offset > half) offset -= videos.length;
+            if (offset < -half) offset += videos.length;
+          }
+          const active = offset === 0;
+          return (
+            <motion.div
+              className="slide"
+              key={item.url}
+              style={{
+                zIndex: videos.length - Math.abs(offset),
+                viewTransitionName: active ? "stage" : undefined,
+                cursor: active ? undefined : "pointer",
+              }}
+              initial={false}
+              animate={{
+                x: `${offset * (wide ? 90 : 96)}%`,
+                scale: active ? 1 : 0.76,
+                opacity: active ? 1 : 0.45,
+              }}
+              transition={spring}
+              onClick={active ? undefined : () => go(i)}
+            >
+              <VideoFrame
+                key={active ? "on" : "off"}
+                video={item}
+                active={active}
+                start={active ? start : null}
+              />
+            </motion.div>
+          );
+        })}
+      </motion.div>
+
+      <div className="now">
+        <button
+          type="button"
+          className="round"
+          aria-label="Previous video"
+          disabled={videos.length === 1}
+          onClick={() => go(index - 1)}
+        >
+          <ChevronLeft size={24} />
+        </button>
+        <div aria-live="polite">
+          <AnimatePresence mode="wait" initial={false}>
+            <motion.div
+              key={index}
+              initial={{ opacity: 0, y: 14 }}
+              animate={{ opacity: 1, y: 0 }}
+              exit={{ opacity: 0, y: -14 }}
+              transition={{ duration: 0.25 }}
+            >
+              <h2>{video.title}</h2>
+              <p>
+                {index + 1} of {videos.length}
+                {video.note && `, ${video.note}`}
+              </p>
+            </motion.div>
+          </AnimatePresence>
+        </div>
+        <button
+          type="button"
+          className="round"
+          aria-label="Next video"
+          disabled={videos.length === 1}
+          onClick={() => go(index + 1)}
+        >
+          <ChevronRight size={24} />
+        </button>
       </div>
-      {overflows && (
-        <div className="strip-buttons">
-          <button type="button" className="button" onClick={() => slide(-1)}>
-            Previous
-          </button>
-          <button type="button" className="button" onClick={() => slide(1)}>
-            Next
-          </button>
+
+      {video.chapters && (
+        <div className="chapters">
+          {video.chapters.map(([time, label]) => (
+            <button
+              type="button"
+              className="chapter"
+              key={time}
+              onClick={() => setStart(toSeconds(time))}
+            >
+              <span>{time}</span>
+              {label}
+            </button>
+          ))}
         </div>
       )}
-    </div>
+    </>
   );
 }
-
-function CinemaVideo({ video }) {
-  const [start, setStart] = useState(null);
-  return (
-    <article>
-      <Reveal>
-        <VideoFrame video={video} wide start={start} />
-      </Reveal>
-      <Caption video={video} />
-      {video.chapters && (
-        <ol className="chapters">
-          {video.chapters.map(([time, label]) => (
-            <li key={time}>
-              <button type="button" onClick={() => setStart(toSeconds(time))}>
-                <span>{time}</span>
-                {label}
-              </button>
-            </li>
-          ))}
-        </ol>
-      )}
-    </article>
-  );
-}
-
-function Cinema({ videos }) {
-  return (
-    <div className="cinema">
-      {videos.map((video) => (
-        <CinemaVideo key={video.url} video={video} />
-      ))}
-    </div>
-  );
-}
-
-const layouts = { feature: Feature, loops: Loops, strip: Strip, cinema: Cinema };
 
 function CategoryPage({ category }) {
-  const { title, theme, layout, videos } = category;
-  const Layout = layouts[layout];
-  const others = work.filter((item) => item !== category && item.videos.length);
-  const after = work.indexOf(category);
-  const next = others.find((item) => work.indexOf(item) > after) ?? others[0];
+  const { title, videos } = category;
 
   useEffect(() => {
     const before = document.title;
-    document.title = `${title} | AGOYY`;
+    document.title = `${title} | Yoga Imam Sumbadri`;
     return () => {
       document.title = before;
     };
   }, [title]);
 
   return (
-    <main className={`category theme-${theme}`}>
+    <main className="category">
       <Navbar />
-      <header className="category-title">
+      <div className="category-head">
         <h1 aria-label={title}>
-          {title.split(" ").map((word) => (
-            <StretchText key={word} text={word} limit={1.02} />
-          ))}
+          <Rise text={title} delay={0.15} />
         </h1>
-      </header>
+      </div>
 
       {videos.length ? (
-        <Layout videos={videos} />
+        <Slider category={category} />
       ) : (
         <p className="category-empty">Videos are on the way.</p>
       )}
 
-      <a className={`category-next theme-${next ? next.theme : "red"}`} href={next ? `/work/${next.slug}` : "/#work"}>
-        <span>{next ? "Next" : "Back to"}</span>
-        <b>{next ? next.title : "All work"}</b>
-      </a>
+      <nav className="switch" aria-label="Kinds of work">
+        {work.map((item) => (
+          <a
+            key={item.slug}
+            href={`/work/${item.slug}`}
+            aria-current={item === category ? "page" : undefined}
+          >
+            {item.title}
+          </a>
+        ))}
+      </nav>
     </main>
   );
 }

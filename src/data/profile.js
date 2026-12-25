@@ -1,42 +1,50 @@
-// Content for the hero showreel, About and Contact sections.
-
-// Your own footage. While these are empty the headline is plain black
-// and the showreel button is hidden.
-export const showreel = {
-  // Plays silently inside the headline letters. Keep it short and under 2 MB,
-  // e.g. ["/reel/loop.webm", "/reel/loop.mp4"] (put the files in public/reel).
-  loop: [],
-  // The full reel with sound, opened from the headline. Needs a loop too.
-  full: [],
-  // A still from the loop, shown until it loads, e.g. "/reel/loop.jpg".
-  poster: "",
-};
+// Everything about the person behind the site.
 
 export const about = {
-  // Your photo, portrait 4:5 works best, e.g. "/photo.jpg" (put the file in public).
-  // Leave empty and "Your photo here" shows instead.
-  photo: "",
-  statement: "I turn raw footage into videos people want to keep watching.",
-  bio: "I’m AGOYY, a video editor and creative based in Indonesia. I care about rhythm, clarity, and making every frame count.",
-  // Rows with an empty value are hidden.
-  facts: [
-    { label: "Role", value: "Video editor, creative" },
-    { label: "Based in", value: "Indonesia" },
-    { label: "Tools", value: "" },
+  name: "Yoga Imam Sumbadri",
+  // SAMPLE PHOTO: replace with your own portrait, e.g. "/photo.jpg" (put the
+  // file in public).
+  photo: "/sample/camera.jpg",
+  photoIsSample: true,
+  story: [
+    "I’m Yoga, a video editor and marketing creative in Indonesia. I like the part most people never see: finding the one moment in a long take that makes someone stop scrolling.",
+    "Working in marketing taught me to ask what a video is for before I touch the timeline. Then I cut, animate and polish until it does that job and still feels effortless to watch.",
+  ],
+  experience: [
     {
-      label: "Services",
-      value: "Talking head, motion graphics, organic social content, longform",
+      role: "Junior Marketing Creative Officer",
+      place: "",
+      time: "October 2026 to now",
+    },
+    {
+      role: "Marketing Creative Intern",
+      place: "Gratyo",
+      time: "April to September 2026",
     },
   ],
+  tools: ["Premiere Pro", "After Effects", "CapCut", "Photoshop"],
 };
 
+export const steps = [
+  {
+    title: "Tell me the goal",
+    text: "Who is it for, where will it be posted, and what should people do after watching? A few lines and your raw files are enough.",
+    image: "/sample/notebook.jpg",
+  },
+  {
+    title: "I find the story",
+    text: "I go through every take, pick the strongest moments and build the pace around them. You see a first cut before any polish.",
+    image: "/sample/longform-1.jpg",
+  },
+  {
+    title: "Polish and deliver",
+    text: "Captions, motion, colour and sound come last, then you get the final files in the right size for each platform.",
+    image: "/sample/longform-2.jpg",
+  },
+];
+
 export const contact = {
-  // e.g. "hello@example.com". Leave empty and it shows as plain, unclickable text.
-  email: "",
-  // Leave url empty and the name shows as "(soon)" and is not clickable.
-  socials: [
-    { label: "Instagram", url: "" },
-    { label: "YouTube", url: "" },
-    { label: "WhatsApp", url: "" },
-  ],
+  whatsapp: "62881082125699", // country code first, no plus sign
+  phone: "0881 0821 25699",
+  instagram: "mr.agoyy__",
 };

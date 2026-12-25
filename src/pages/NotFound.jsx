@@ -1,28 +1,28 @@
 import { useEffect } from "react";
 import Navbar from "../components/Navbar";
-import StretchText from "../components/StretchText";
+import Rise from "../components/Rise";
 
 function NotFound() {
   useEffect(() => {
     const before = document.title;
-    document.title = "Page not found | AGOYY";
+    document.title = "Page not found | Yoga Imam Sumbadri";
     return () => {
       document.title = before;
     };
   }, []);
 
   return (
-    <main className="not-found theme-red">
+    <main>
       <Navbar />
-      <div>
-        <h1 aria-label="Wrong cut.">
-          <StretchText text="Wrong cut." />
+      <div className="not-found">
+        <h1 aria-label="Wrong cut">
+          <Rise text="Wrong cut" />
         </h1>
         <p>This page doesn’t exist.</p>
+        <a href="/" className="button">
+          Back to the start
+        </a>
       </div>
-      <a href="/" className="button">
-        Back to the start
-      </a>
     </main>
   );
 }

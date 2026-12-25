@@ -1,135 +1,130 @@
-// DUMMY VIDEOS: replace every /dummy/ entry before publishing, then delete
-// public/dummy.
+// SAMPLE VIDEOS: every /sample/ file is free stock footage from coverr.co, not
+// my work. Replace them all before sharing the site, then delete public/sample.
 //
-// The four kinds of work. Each one is a card on the home page and, once it has
-// videos, a page of its own at /work/<slug>.
+// The four kinds of work. Each one is on the home page and, once it
+// has videos, a page of its own at /work/<slug>.
 //
-// theme  : red, grey, black or white
-// layout : feature   vertical videos, one at a time beside their title
-//          loops     vertical grid; video files play silently on their own
-//          strip     vertical videos in a row that slides sideways
-//          cinema    wide 16:9 videos with optional chapters
-// image  : card background, at least 1920 px wide, e.g. "/work/talking-head.jpg"
-//          (put the file in public/work). Leave empty for a flat colour.
-// videos : leave empty and the card says "Coming soon". Each video is
+// text   : one line shown on the home page
+// wide   : true for 16:9 videos, leave out for vertical 9:16
+// videos : leave empty and the panel says "Coming soon". Each video is
 //   {
 //     title: "Video title",
 //     url: "https://youtube.com/shorts/...",  YouTube, Vimeo, a file such as
 //                                             "/work/clip.mp4", or any other link
 //     image: "/work/clip.jpg",                optional, YouTube has its own
 //     note: "Edit, color, sound",             optional
-//     chapters: [["0:00", "Opening"]],        optional, cinema only
+//     chapters: [["0:00", "Opening"]],        optional
 //   }
 export const work = [
   {
     slug: "talking-head",
     title: "Talking head",
-    theme: "red",
-    layout: "feature",
-    image: "",
+    text: "People talking to camera, cut tight so nobody drifts off.",
     videos: [
       {
-        title: "Dummy video 1",
-        url: "/dummy/talking-head-1.mp4",
-        image: "/dummy/talking-head-1.jpg",
+        title: "Forest interview",
+        url: "/sample/talking-1.mp4",
+        image: "/sample/talking-1.jpg",
+        note: "Sample",
       },
       {
-        title: "Dummy video 2",
-        url: "/dummy/talking-head-2.mp4",
-        image: "/dummy/talking-head-2.jpg",
+        title: "Coffee shop chat",
+        url: "/sample/talking-2.mp4",
+        image: "/sample/talking-2.jpg",
+        note: "Sample",
       },
       {
-        title: "Dummy video 3",
-        url: "/dummy/talking-head-3.mp4",
-        image: "/dummy/talking-head-3.jpg",
+        title: "Studio portrait",
+        url: "/sample/talking-3.mp4",
+        image: "/sample/talking-3.jpg",
+        note: "Sample",
       },
     ],
   },
   {
     slug: "motion-graphics",
     title: "Motion graphics",
-    theme: "grey",
-    layout: "loops",
-    image: "",
+    text: "Titles, shapes and light that give an idea some rhythm.",
     videos: [
       {
-        title: "Dummy video 1",
-        url: "/dummy/motion-graphics-1.mp4",
-        image: "/dummy/motion-graphics-1.jpg",
+        title: "Projected type",
+        url: "/sample/motion-1.mp4",
+        image: "/sample/motion-1.jpg",
+        note: "Sample",
       },
       {
-        title: "Dummy video 2",
-        url: "/dummy/motion-graphics-2.mp4",
-        image: "/dummy/motion-graphics-2.jpg",
+        title: "Blue glitter",
+        url: "/sample/motion-2.mp4",
+        image: "/sample/motion-2.jpg",
+        note: "Sample",
       },
       {
-        title: "Dummy video 3",
-        url: "/dummy/motion-graphics-3.mp4",
-        image: "/dummy/motion-graphics-3.jpg",
+        title: "Red neon",
+        url: "/sample/motion-3.mp4",
+        image: "/sample/motion-3.jpg",
+        note: "Sample",
       },
     ],
   },
   {
     slug: "organic-social-content",
     title: "Organic social content",
-    theme: "black",
-    layout: "strip",
-    image: "",
+    text: "Everyday posts that feel made by a person, not an ad.",
     videos: [
       {
-        title: "Dummy video 1",
-        url: "/dummy/organic-social-content-1.mp4",
-        image: "/dummy/organic-social-content-1.jpg",
+        title: "Festive makeup",
+        url: "/sample/organic-1.mp4",
+        image: "/sample/organic-1.jpg",
+        note: "Sample",
       },
       {
-        title: "Dummy video 2",
-        url: "/dummy/organic-social-content-2.mp4",
-        image: "/dummy/organic-social-content-2.jpg",
+        title: "Polaroid day",
+        url: "/sample/organic-2.mp4",
+        image: "/sample/organic-2.jpg",
+        note: "Sample",
       },
       {
-        title: "Dummy video 3",
-        url: "/dummy/organic-social-content-3.mp4",
-        image: "/dummy/organic-social-content-3.jpg",
+        title: "Market find",
+        url: "/sample/organic-3.mp4",
+        image: "/sample/organic-3.jpg",
+        note: "Sample",
       },
     ],
   },
   {
     slug: "longform",
     title: "Longform",
-    theme: "white",
-    layout: "cinema",
-    image: "",
+    text: "Longer stories with a pace that keeps people to the end.",
+    wide: true,
     videos: [
       {
-        title: "Dummy video 1",
-        url: "/dummy/longform-1.mp4",
-        image: "/dummy/longform-1.jpg",
-        chapters: [
-          ["0:00", "Part one"],
-          ["0:04", "Part two"],
-          ["0:08", "Part three"],
-        ],
+        title: "Vlog by the sea",
+        url: "/sample/longform-1.mp4",
+        image: "/sample/longform-1.jpg",
+        note: "Sample",
       },
       {
-        title: "Dummy video 2",
-        url: "/dummy/longform-2.mp4",
-        image: "/dummy/longform-2.jpg",
-        chapters: [
-          ["0:00", "Part one"],
-          ["0:04", "Part two"],
-          ["0:08", "Part three"],
-        ],
+        title: "Behind the makeup",
+        url: "/sample/longform-2.mp4",
+        image: "/sample/longform-2.jpg",
+        note: "Sample",
       },
       {
-        title: "Dummy video 3",
-        url: "/dummy/longform-3.mp4",
-        image: "/dummy/longform-3.jpg",
-        chapters: [
-          ["0:00", "Part one"],
-          ["0:04", "Part two"],
-          ["0:08", "Part three"],
-        ],
+        title: "Morning at the coast",
+        url: "/sample/longform-3.mp4",
+        image: "/sample/longform-3.jpg",
+        note: "Sample",
       },
     ],
   },
+];
+
+// Vertical clips fanned out at the top of the home page. An odd number works
+// best; the middle one starts in front.
+export const highlights = [
+  { url: "/sample/organic-2.mp4", image: "/sample/organic-2.jpg", slug: "organic-social-content" },
+  { url: "/sample/rooftop.mp4", image: "/sample/rooftop.jpg", slug: "talking-head" },
+  { url: "/sample/talking-3.mp4", image: "/sample/talking-3.jpg", slug: "talking-head" },
+  { url: "/sample/organic-1.mp4", image: "/sample/organic-1.jpg", slug: "organic-social-content" },
+  { url: "/sample/motion-1.mp4", image: "/sample/motion-1.jpg", slug: "motion-graphics" },
 ];

@@ -1,21 +1,24 @@
-const links = ["Work", "About", "Contact"];
+import { contact } from "../data/profile";
 
 function Navbar() {
   return (
     <header className="navbar">
-      <a href="/#home" className="navbar-logo">
-        AGOYY<sup>®</sup>
+      <a href="/" className="navbar-logo">
+        Agoyy
       </a>
-
-      <nav className="navbar-links">
-        {links.map((label) => (
-          <a key={label} href={`/#${label.toLowerCase()}`}>
-            <span className="roll" data-text={label}>
-              {label}
-            </span>
-          </a>
-        ))}
+      <nav>
+        <a href="/#work">Work</a>
+        <a href="/#about">About</a>
+        <a href="/#contact">Contact</a>
       </nav>
+      <a
+        className="button is-small"
+        href={`https://wa.me/${contact.whatsapp}`}
+        target="_blank"
+        rel="noopener noreferrer"
+      >
+        WhatsApp me
+      </a>
     </header>
   );
 }

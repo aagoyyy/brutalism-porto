@@ -42,6 +42,6 @@ ol {
 }
 
 ::selection {
-  color: var(--white);
-  background: var(--black);
+  color: var(--ivory);
+  background: var(--olive);
 }

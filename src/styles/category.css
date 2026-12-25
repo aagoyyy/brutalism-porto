@@ -1,352 +1,246 @@
-/* THEMES */
-.theme-red {
-  --bg: var(--red);
-  --fg: var(--black);
+/* CATEGORY: one video in the middle, its neighbours at the sides */
+.category {
+  display: flex;
+  flex-direction: column;
+  min-height: 100svh;
 }
 
-.theme-grey {
-  --bg: var(--grey);
-  --fg: var(--black);
-}
-
-.theme-black {
-  --bg: var(--black);
-  --fg: var(--white);
-}
-
-.theme-white {
-  --bg: var(--white);
-  --fg: var(--black);
-}
-
-[class*="theme-"] {
-  color: var(--fg);
-  background: var(--bg);
-}
-
-[class*="theme-"] .button {
-  color: var(--bg);
-  background: var(--fg);
-}
-
-[class*="theme-"] .button:hover {
-  color: var(--fg);
-  background: var(--bg);
-  box-shadow: inset 0 0 0 3px var(--fg);
-}
-
-/* CATEGORY PAGE */
-.category-title {
-  padding: 96px var(--gutter) clamp(48px, 8vw, 120px);
-  overflow: hidden;
+.category-head {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 24px;
+  padding: 0 var(--gutter);
 }
 
 .category h1 {
-  font-size: min(26vw, 44svh);
-  line-height: 0.84;
-  letter-spacing: -0.05em;
-}
-
-.category-empty {
-  padding: 0 var(--gutter) 30vh;
-  font-size: clamp(24px, 3vw, 44px);
-  font-weight: 700;
-}
-
-.caption h2 {
-  font-size: clamp(22px, 2.2vw, 36px);
+  font-size: clamp(44px, 6vw, 104px);
   line-height: 1.05;
-  overflow-wrap: anywhere;
 }
 
-.caption p {
-  margin-top: 8px;
-}
-
-/* A video, or its still until someone presses play */
-.frame {
-  position: relative;
-  aspect-ratio: 9 / 16;
-  overflow: hidden;
-  color: var(--bg);
-  background: var(--fg);
-}
-
-.frame.is-wide {
-  aspect-ratio: 16 / 9;
-}
-
-.frame > * {
-  position: absolute;
-  inset: 0;
-  width: 100%;
-  height: 100%;
-  border: 0;
-}
-
-.frame :is(button, a) {
-  display: flex;
-  align-items: flex-start;
-  color: inherit;
-  background: none;
-  text-align: left;
-}
-
-.frame :is(img, video) {
-  width: 100%;
-  height: 100%;
-  object-fit: cover;
-  transition: transform 0.6s cubic-bezier(0.22, 1, 0.36, 1);
-}
-
-.frame > video {
-  object-fit: contain;
-}
-
-.frame :is(button, a):hover img {
-  transform: scale(1.06);
-}
-
-.frame b {
-  display: block;
-  padding: 20px;
-  font-size: clamp(26px, 2.8vw, 48px);
-  font-weight: 900;
-  font-stretch: 125%;
-  line-height: 1;
-  letter-spacing: -0.045em;
-  overflow-wrap: anywhere;
-}
-
-.frame-action {
-  position: absolute;
-  bottom: 16px;
-  left: 16px;
-  padding: 10px 18px;
-  color: var(--black);
-  background: var(--white);
-  font-weight: 800;
-  transition: background 0.2s ease;
-}
-
-.frame :is(button, a):hover .frame-action {
-  background: var(--red);
-}
-
-.frame :is(button, a):focus-visible {
-  outline: 4px solid var(--red);
-  outline-offset: -8px;
-}
-
-/* Talking head: one vertical video per screen, its title held beside it */
-.feature article {
-  display: grid;
-  grid-template-columns: minmax(0, 1fr) auto;
-  gap: 32px var(--gutter);
-  padding: 0 var(--gutter) clamp(64px, 9vw, 140px);
-}
-
-.feature article:nth-child(even) {
-  grid-template-columns: auto minmax(0, 1fr);
-}
-
-.feature article:nth-child(even) .caption {
-  order: 1;
-}
-
-.feature .caption {
-  position: sticky;
-  top: 12svh;
-  align-self: start;
-}
-
-.feature .caption h2 {
-  font-size: clamp(36px, 6.4vw, 116px);
-  line-height: 0.95;
-}
-
-.feature .caption p {
-  margin-top: 20px;
-  font-size: clamp(18px, 1.6vw, 24px);
-}
-
-.feature .frame {
-  width: min(48vw, 88svh * 9 / 16);
-}
-
-/* Motion graphics: a tight wall of loops */
-.loops {
-  display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(22%, 1fr));
-  gap: clamp(28px, 3vw, 48px) 8px;
-  padding: 0 8px clamp(64px, 9vw, 140px);
-}
-
-.loops .caption {
-  padding: 14px 8px 0;
-}
-
-.loops .caption h2 {
-  font-size: clamp(18px, 1.5vw, 26px);
-}
-
-/* Organic: a row to slide through */
-.strip {
-  padding-bottom: clamp(64px, 9vw, 140px);
-}
-
-.strip-row {
-  display: flex;
-  gap: 16px;
-  padding: 4px var(--gutter) 24px;
-  overflow-x: auto;
-  overscroll-behavior-x: contain;
-  scroll-behavior: smooth;
-  scroll-padding-inline: var(--gutter);
-  scroll-snap-type: x mandatory;
-  scrollbar-color: currentColor transparent;
-}
-
-.strip-row:focus-visible {
-  outline: 3px solid currentColor;
-  outline-offset: -3px;
-}
-
-.strip article {
-  flex: 0 0 min(74vw, 86svh * 9 / 16);
-  scroll-snap-align: start;
-}
-
-.strip .caption {
-  padding-top: 14px;
-}
-
-.strip-buttons {
-  display: flex;
-  gap: 12px;
-  padding: 8px var(--gutter) 0;
-}
-
-/* Longform: the full width of the screen */
-.cinema article {
-  padding-bottom: clamp(64px, 9vw, 140px);
-}
-
-.cinema .caption {
-  padding: 28px var(--gutter) 0;
-}
-
-.cinema .caption h2 {
-  font-size: clamp(30px, 5vw, 88px);
-}
-
-.chapters {
-  display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(min(100%, 300px), 1fr));
-  margin: 28px var(--gutter) 0;
-  column-gap: 32px;
-}
-
-.chapters button {
-  display: flex;
-  gap: 20px;
-  width: 100%;
-  padding: 14px 0;
-  color: inherit;
-  background: none;
-  border-bottom: 2px solid currentColor;
-  font-weight: 700;
-  text-align: left;
-  transition: padding 0.25s cubic-bezier(0.22, 1, 0.36, 1);
-}
-
-.chapters button:hover {
-  padding-left: 14px;
-}
-
-.chapters span {
-  min-width: 4ch;
+.category-count {
+  flex-shrink: 0;
+  color: var(--soft);
   font-variant-numeric: tabular-nums;
 }
 
-/* Link to the next category */
-.category-next {
-  display: block;
-  padding: clamp(40px, 6vw, 88px) var(--gutter);
+.stage {
+  --height: clamp(300px, 56svh, 760px);
+  --width: calc(var(--height) * 9 / 16);
+  position: relative;
+  height: var(--height);
+  margin: 24px 0;
   overflow: hidden;
-  font-weight: 700;
+  touch-action: pan-y;
+  cursor: grab;
 }
 
-.category-next b {
-  display: block;
-  font-size: clamp(38px, 9vw, 160px);
-  font-weight: 900;
-  font-stretch: 100%;
-  line-height: 0.95;
-  letter-spacing: -0.05em;
-  transition: font-stretch 0.5s cubic-bezier(0.22, 1, 0.36, 1);
+.stage:active {
+  cursor: grabbing;
 }
 
-.category-next:is(:hover, :focus-visible) b {
-  font-stretch: 125%;
+.stage.is-wide {
+  --height: min(50svh, 78vw * 9 / 16);
+  --width: calc(var(--height) * 16 / 9);
 }
 
-.category-next:focus-visible {
-  outline-offset: -8px;
+.slide {
+  position: absolute;
+  top: 0;
+  left: calc(50% - var(--width) / 2);
+  width: var(--width);
+  height: var(--height);
 }
 
-/* 404 */
-.not-found {
-  display: flex;
-  flex-direction: column;
-  align-items: flex-start;
-  justify-content: space-between;
-  gap: 48px;
-  min-height: 100svh;
-  padding: 110px var(--gutter) 40px;
-  overflow: hidden;
-}
-
-.not-found > div {
+.frame {
+  position: relative;
+  border-radius: var(--radius);
   width: 100%;
+  height: 100%;
+  overflow: hidden;
+  background: var(--sand);
 }
 
-.not-found h1 {
-  font-size: 19.5vw;
-  line-height: 0.95;
-  letter-spacing: -0.05em;
+.frame > :is(img, video, iframe) {
+  width: 100%;
+  height: 100%;
+  border: 0;
+  object-fit: cover;
+  -webkit-user-drag: none;
+  user-select: none;
 }
 
-.not-found p {
-  margin-top: 24px;
-  font-size: clamp(22px, 2.6vw, 40px);
-  font-weight: 700;
+.frame > video.is-player {
+  object-fit: contain;
+  background: #000;
+}
+
+.frame > b {
+  display: block;
+  padding: 22px;
+  font-family: var(--serif);
+  font-size: clamp(26px, 2.6vw, 44px);
+  font-weight: 400;
+  line-height: 1.1;
+}
+
+/* The whole frame is the button; the pill only says what it does */
+.frame-button {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  align-items: flex-end;
+  justify-content: center;
+  width: 100%;
+  padding-bottom: 22px;
+}
+
+.frame-button:focus-visible {
+  outline-offset: -6px;
+}
+
+.now {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: clamp(16px, 3vw, 48px);
+  min-height: 72px;
+  padding: 0 var(--gutter);
+  text-align: center;
+}
+
+.now > div {
+  min-width: min(46vw, 380px);
+}
+
+.now h2 {
+  font-size: clamp(24px, 2.4vw, 40px);
+  line-height: 1.15;
+}
+
+.now p {
+  color: var(--soft);
+}
+
+.round {
+  display: grid;
+  flex-shrink: 0;
+  place-items: center;
+  width: 56px;
+  height: 56px;
+  border: 1px solid var(--soft);
+  border-radius: 50%;
+  transition:
+    color 0.3s ease,
+    background 0.3s ease,
+    transform 0.4s var(--ease);
+}
+
+.round:hover:not(:disabled) {
+  color: var(--ivory);
+  background: var(--olive);
+  border-color: var(--olive);
+  transform: scale(1.08);
+}
+
+.round:disabled {
+  opacity: 0.35;
+  cursor: default;
+}
+
+.chapters {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 4px 28px;
+  padding: 10px var(--gutter) 0;
+}
+
+.chapters button {
+  padding: 8px 0;
+  display: flex;
+  gap: 10px;
+}
+
+.chapters span {
+  color: var(--soft);
+  font-variant-numeric: tabular-nums;
+}
+
+/* Every category, always one press away */
+.switch {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 0 24px;
+  margin: auto var(--gutter) 0;
+  padding: 24px 0;
+}
+
+.switch a {
+  position: relative;
+  padding: 14px 0;
+  border-top: 1px solid #d8cdba;
+  color: var(--soft);
+  transition: color 0.3s ease;
+}
+
+.switch a::before {
+  content: "";
+  position: absolute;
+  top: -1px;
+  left: 0;
+  width: 100%;
+  height: 2px;
+  background: var(--olive);
+  transform: scaleX(0);
+  transform-origin: left;
+  transition: transform 0.6s var(--ease);
+}
+
+.switch a:is(:hover, [aria-current]) {
+  color: var(--brown);
+}
+
+.switch a:is(:hover, [aria-current])::before {
+  transform: scaleX(1);
+}
+
+.category-empty {
+  display: grid;
+  flex: 1;
+  place-items: center;
+  font-family: var(--serif);
+  font-size: 32px;
 }
 
 @media (max-width: 800px) {
-  .feature article,
-  .feature article:nth-child(even) {
-    grid-template-columns: minmax(0, 1fr);
+  .stage {
+    --height: min(50svh, 118vw);
   }
 
-  .feature article:nth-child(even) .caption {
-    order: 0;
+  .stage.is-wide {
+    --height: calc(86vw * 9 / 16);
   }
 
-  .feature .caption {
-    position: static;
-  }
-
-  .feature .frame {
-    width: 100%;
-  }
-
-  .loops {
+  .switch {
     grid-template-columns: repeat(2, minmax(0, 1fr));
   }
 
-  /* An odd last video takes the whole row instead of leaving a hole */
-  .loops article:last-child:nth-child(odd) {
-    grid-column: 1 / -1;
+  .round {
+    width: 48px;
+    height: 48px;
   }
+}
+
+.pill {
+  padding: 11px 24px;
+  color: var(--brown);
+  background: var(--ivory);
+  border-radius: 99px;
+  font-weight: 600;
+  transition: background 0.3s ease;
+}
+
+.frame-button:hover .pill {
+  background: var(--lime);
 }

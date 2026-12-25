@@ -1,19 +1,17 @@
-import Intro from "../components/Intro";
 import Navbar from "../components/Navbar";
 import About from "../sections/About";
 import Contact from "../sections/Contact";
 import Hero from "../sections/Hero";
-import Marquee from "../sections/Marquee";
+import Process from "../sections/Process";
 import Work from "../sections/Work";
 
 function Home() {
   return (
     <main>
-      <Intro />
       <Navbar />
       <Hero />
-      <Marquee />
       <Work />
+      <Process />
       <About />
       <Contact />
     </main>

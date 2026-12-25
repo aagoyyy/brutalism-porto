@@ -1,4 +1,4 @@
-# AGOYY Portfolio
+# Yoga Imam Sumbadri portfolio
 
 Single-page portfolio for a video editor, built with React, Vite, and Framer Motion.
 
@@ -15,17 +15,16 @@ npm run dev
 
 | What | Where |
 | --- | --- |
-| The four kinds of work and their videos | `src/data/work.js` |
-| About text, email, and social links | `src/data/profile.js` |
-| Showreel, in the headline and full screen | `public/reel/`, then set `showreel` in `src/data/profile.js` |
+| The four kinds of work, their videos, and the highlights | `src/data/work.js` |
+| Story, experience, tools, process, and contact | `src/data/profile.js` |
 | Card and video images | `public/work/`, then set `image` in `src/data/work.js` |
-| Your photo | `public/`, then set `photo` in `src/data/profile.js` |
+| Your photo | `public/`, then set `photo` and `photoIsSample: false` in `src/data/profile.js` |
 | Page title, description, and link preview | `index.html` |
 | Link preview image (1200 x 630) | `public/og-image.png` |
 | Colors and fonts | `src/styles/variables.css` |
 
 ## Before publishing
 
-- Replace the dummy videos in `src/data/work.js`, delete `public/dummy/`, and add your photo, email, and social links in `src/data/profile.js`.
+- Replace the sample stock footage in `src/data/work.js` and `src/data/profile.js`, then delete `public/sample/`.
 - Set `og:image` in `index.html` to a full URL with the site's domain.
 - Set the host to serve `index.html` for every path, so `/work/...` pages open directly.

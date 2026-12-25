@@ -1,65 +1,59 @@
 @import "./variables.css";
 @import "./reset.css";
-@import "./navbar.css";
-@import "./hero.css";
-@import "./effects.css";
-@import "./work.css";
+@import "./layout.css";
+@import "./home.css";
 @import "./category.css";
-@import "./about.css";
-@import "./contact.css";
 
 body {
   overflow-x: hidden;
-  color: var(--black);
-  background: var(--white);
-  font-family: var(--font);
+  color: var(--brown);
+  background: var(--ivory);
+  font-family: var(--sans);
   font-size: 18px;
   line-height: 1.5;
   -webkit-font-smoothing: antialiased;
 }
 
-/* Headings: Archivo at its widest and heaviest */
 h1,
 h2,
-h3,
-.navbar-logo,
-.contact-email {
-  font-weight: 900;
-  font-stretch: 125%;
-  letter-spacing: -0.045em;
-}
-
-.section-title {
-  font-size: clamp(34px, 4.6vw, 76px);
-  line-height: 1;
+h3 {
+  font-family: var(--serif);
+  font-weight: 400;
+  line-height: 1.02;
+  letter-spacing: -0.02em;
   text-wrap: balance;
 }
 
-.button {
-  display: inline-block;
-  flex-shrink: 0;
-  padding: 20px 32px;
-  color: var(--white);
-  background: linear-gradient(var(--white) 50%, var(--black) 50%) 0 100% / 100% 200%;
-  font-weight: 700;
-  transition:
-    color 0.35s cubic-bezier(0.76, 0, 0.24, 1),
-    background-position 0.35s cubic-bezier(0.76, 0, 0.24, 1);
-}
-
-.button:hover {
-  color: var(--black);
-  background-position: 0 0;
+button {
+  color: inherit;
+  background: none;
 }
 
 a:focus-visible,
 button:focus-visible {
-  outline: 3px solid currentColor;
+  outline: 2px solid var(--olive);
   outline-offset: 4px;
 }
 
-.button:focus-visible {
-  outline-color: var(--black);
+section:focus {
+  outline: none;
+}
+
+/* Moving between pages: the panel you press grows into the next page */
+::view-transition-old(root),
+::view-transition-new(root) {
+  animation-duration: 0.5s;
+}
+
+::view-transition-group(stage) {
+  animation-duration: 0.75s;
+  animation-timing-function: var(--ease);
+}
+
+::view-transition-old(stage),
+::view-transition-new(stage) {
+  height: 100%;
+  object-fit: cover;
 }
 
 @media (prefers-reduced-motion: reduce) {
@@ -67,7 +61,10 @@ button:focus-visible {
     scroll-behavior: auto;
   }
 
-  * {
+  *,
+  *::before,
+  *::after {
     transition-duration: 0.01ms !important;
+    animation-duration: 0.01ms !important;
   }
 }

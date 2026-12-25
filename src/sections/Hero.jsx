@@ -1,132 +1,105 @@
-import { useEffect, useRef, useState } from "react";
-import { useReducedMotion } from "framer-motion";
-import MovingHeadline from "../components/MovingHeadline";
-import { showreel } from "../data/profile";
+import { useRef, useState } from "react";
+import { motion } from "framer-motion";
+import Clip from "../components/Clip";
+import Rise from "../components/Rise";
+import { about } from "../data/profile";
+import { highlights } from "../data/work";
 
-const hasLoop = showreel.loop.length > 0;
-const hasReel = hasLoop && showreel.full.length > 0;
+const middle = Math.floor(highlights.length / 2);
 
-const Sources = ({ files }) =>
-  files.map((file) => (
-    <source key={file} src={file} type={`video/${file.split(".").pop()}`} />
-  ));
-
-function Hero() {
-  const reducedMotion = useReducedMotion();
-  const [moving, setMoving] = useState(!reducedMotion);
-  const [ready, setReady] = useState(false);
-  const [opening, setOpening] = useState(false);
-  const section = useRef(null);
-  const loop = useRef(null);
-  const dialog = useRef(null);
-  const reel = useRef(null);
-
-  // Play the loop only while the hero is on screen.
-  useEffect(() => {
-    const video = loop.current;
-    if (!video) return;
-    if (!moving) {
-      video.pause();
-      return;
-    }
-    const observer = new IntersectionObserver(([entry]) => {
-      if (entry.isIntersecting) video.play().catch(() => {});
-      else video.pause();
-    });
-    observer.observe(section.current);
-    return () => observer.disconnect();
-  }, [moving]);
-
-  const open = () => {
-    if (opening) return;
-    // Started inside the click, so browsers allow the sound.
-    reel.current.currentTime = 0;
-    reel.current.play().catch(() => {});
-    setOpening(true);
-  };
-
-  const onOpened = () => {
-    dialog.current.showModal();
-    loop.current.pause();
-  };
-
-  const onClosed = () => {
-    reel.current.pause();
-    setOpening(false);
-    if (moving) loop.current.play().catch(() => {});
-  };
+// Clips held like a hand of cards. Press or drag to bring another to the front.
+function Fan() {
+  const [front, setFront] = useState(middle);
+  const drag = useRef(0);
+  const step = (amount) =>
+    setFront((front + amount + highlights.length) % highlights.length);
 
   return (
-    <div className="hero-wrap" id="home" ref={section}>
-    <section className={`hero${opening ? " is-opening" : ""}`}>
-      {/* The button below does the same for keyboard and screen readers */}
-      <div
-        className={hasReel ? "hero-stage" : undefined}
-        onClick={hasReel ? open : undefined}
-      >
-        <MovingHeadline opening={opening} onOpened={onOpened} filled={ready} />
-      </div>
+    <motion.div
+      className="fan"
+      role="group"
+      aria-label="Highlights"
+      initial="stacked"
+      animate="open"
+      onPan={(_, info) => {
+        drag.current = info.offset.x;
+      }}
+      onPanEnd={(_, info) => {
+        if (info.offset.x < -40) step(1);
+        if (info.offset.x > 40) step(-1);
+      }}
+      onClickCapture={(event) => {
+        // A drag that ends on a card is not a press.
+        if (Math.abs(drag.current) > 10) {
+          event.preventDefault();
+          event.stopPropagation();
+        }
+        drag.current = 0;
+      }}
+    >
+      {highlights.map((clip, i) => {
+        // Distance from the front card, wrapping around the ends.
+        let offset = i - front;
+        if (offset > middle) offset -= highlights.length;
+        if (offset < -middle) offset += highlights.length;
+        const active = offset === 0;
+        const card = <Clip src={clip.url} poster={clip.image} active={active} />;
+        return (
+          <motion.div
+            className="fan-card"
+            key={clip.url}
+            style={{ zIndex: highlights.length - Math.abs(offset) }}
+            variants={{
+              stacked: { x: "0%", y: "60%", rotate: 0, scale: 0.8, opacity: 0 },
+              open: {
+                x: `${offset * 78}%`,
+                y: `${offset * offset * 5}%`,
+                rotate: offset * 6,
+                scale: active ? 1 : 0.88,
+                opacity: 1,
+              },
+            }}
+            whileHover={active ? undefined : { y: `${offset * offset * 5 - 5}%` }}
+            transition={{ type: "spring", stiffness: 120, damping: 19 }}
+          >
+            {active ? (
+              <a href={`/work/${clip.slug}`} draggable="false" data-stage aria-label="Open this kind of work">
+                {card}
+              </a>
+            ) : (
+              <button type="button" aria-label={`Show highlight ${i + 1}`} onClick={() => setFront(i)}>
+                {card}
+              </button>
+            )}
+          </motion.div>
+        );
+      })}
+    </motion.div>
+  );
+}
 
-      {!hasLoop && <div className="hero-video hero-ink" aria-hidden="true" />}
-      {hasLoop && <video
-        className="hero-video"
-        ref={loop}
-        poster={showreel.poster || undefined}
-        muted
-        loop
-        playsInline
-        preload="auto"
-        aria-hidden="true"
-        onLoadedData={() => setReady(true)}
+function Hero() {
+  return (
+    <section className="hero" aria-label="Introduction">
+      <h1 aria-label="I make videos move.">
+        <Rise text="I make videos move." />
+      </h1>
+      <motion.div
+        className="hero-intro"
+        initial={{ opacity: 0, y: 20 }}
+        animate={{ opacity: 1, y: 0 }}
+        transition={{ duration: 0.9, delay: 0.4 }}
       >
-        <Sources files={showreel.loop} />
-      </video>}
-
-      <div className="hero-foot">
         <p>
-          I’m a video editor focused on creating visuals that capture attention
-          and make every frame count.
+          I’m {about.name}, a video editor in Indonesia for creators and brands
+          who want people to keep watching.
         </p>
-        <div className="hero-actions">
-          {hasLoop && (
-            <button
-              type="button"
-              className="hero-text-button"
-              onClick={() => setMoving(!moving)}
-            >
-              {moving ? "Pause video" : "Play video"}
-            </button>
-          )}
-          <a href="#work" className={hasReel ? "hero-text-button" : "button"}>
-            See my work
-          </a>
-          {hasReel && (
-            <button type="button" className="button" onClick={open}>
-              Watch the showreel
-            </button>
-          )}
-        </div>
-      </div>
-
-      {hasReel && <dialog
-        className="reel"
-        ref={dialog}
-        aria-label="Showreel"
-        onClose={onClosed}
-      >
-        <video ref={reel} controls playsInline preload="metadata">
-          <Sources files={showreel.full} />
-        </video>
-        <button
-          type="button"
-          className="button"
-          onClick={() => dialog.current.close()}
-        >
-          Close
-        </button>
-      </dialog>}
+        <a href="#work" className="button">
+          See my work
+        </a>
+      </motion.div>
+      <Fan />
     </section>
-    </div>
   );
 }
 
