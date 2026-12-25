@@ -13,11 +13,11 @@ function Hero() {
   return (
     <section className="hero" id="home">
       <div className="hero-content">
-        <div className="hero-headline">
+        <h1 className="hero-headline">
           {headline.map((line, index) => (
-            <div className="hero-line-mask" key={line.text}>
-              <motion.h1
-                className={line.className}
+            <span className="hero-line-mask" key={line.text}>
+              <motion.span
+                className={`hero-line ${line.className}`}
                 initial={{ y: "110%" }}
                 animate={{ y: 0 }}
                 transition={{
@@ -27,10 +27,10 @@ function Hero() {
                 }}
               >
                 {line.text}
-              </motion.h1>
-            </div>
+              </motion.span>{" "}
+            </span>
           ))}
-        </div>
+        </h1>
 
         <motion.div
           className="hero-description"
