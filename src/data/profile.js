@@ -13,7 +13,7 @@ export const about = {
   experience: [
     {
       role: "Junior Marketing Creative Officer",
-      place: "",
+      place: "Gratyo",
       time: "October 2026 to now",
     },
     {
